@@ -113,6 +113,8 @@ expect_under 'go pointer dereferences are not comments' "$repo/deref.go" \
     echo '}'
   )"
 expect_under 'a generated file is skipped' "$repo/model.g.dart" "$(dense 20 4)"
+expect_under 'vendored third party source is skipped' \
+  "$repo/core/third_party/netbird/client/net/dense.go" "$(dense 20 4)"
 expect_under 'generated plugin bindings are skipped' \
   "$repo/plugins/rust_api/lib/src/rust/frb_generated.io.dart" "$(dense 20 4)"
 expect_under 'generated api bindings are skipped' \

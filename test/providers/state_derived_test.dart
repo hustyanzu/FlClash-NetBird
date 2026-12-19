@@ -10,6 +10,7 @@ import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/providers/database.dart';
 import 'package:fl_clash/providers/mitm.dart';
+import 'package:fl_clash/providers/netbird.dart';
 import 'package:fl_clash/providers/state.dart';
 import 'package:fl_clash/views/navigation.dart';
 import 'package:flutter/widgets.dart';
@@ -896,6 +897,74 @@ void main() {
       container.read(sharedStateProvider).vpnOptions?.routeAddress,
       subtractCidrs(const [], privateRouteAddress, wholeWhenEmpty: true),
     );
+  });
+
+  test('netbird target prefixes enter the VPN routes', () async {
+    container
+        .read(networkSettingProvider.notifier)
+        .update((state) => state.copyWith(bypassPrivateRoute: true));
+    container
+        .read(patchClashConfigProvider.notifier)
+        .update(
+          (state) => state.copyWith(
+            tun: state.tun.copyWith(routeAddress: const ['1.0.0.0/8']),
+          ),
+        );
+    await container.read(vpnOptionsProvider.future);
+    expect(
+      container.read(vpnOptionsProvider).value?.routeAddress,
+      isNot(contains('10.10.0.0/16')),
+    );
+
+    container
+        .read(netBirdControllerProvider.notifier)
+        .applyStatus(
+          const NetBirdRuntimeStatus(
+            enabled: true,
+            configured: true,
+            managementUrl: '',
+            deviceName: '',
+            running: true,
+            connected: true,
+            starting: false,
+            netBirdIp: '10.10.0.2',
+            netBirdIpv6: '',
+            fqdn: '',
+            peers: [],
+            routes: [],
+            domains: [],
+            targetPrefixes: ['10.10.0.0/16'],
+            hasIdentity: false,
+            error: '',
+          ),
+        );
+    var vpn = await container.read(vpnOptionsProvider.future);
+    expect(vpn.routeAddress, contains('10.10.0.0/16'));
+
+    container
+        .read(netBirdControllerProvider.notifier)
+        .applyStatus(
+          const NetBirdRuntimeStatus(
+            enabled: false,
+            configured: true,
+            managementUrl: '',
+            deviceName: '',
+            running: false,
+            connected: false,
+            starting: false,
+            netBirdIp: '',
+            netBirdIpv6: '',
+            fqdn: '',
+            peers: [],
+            routes: [],
+            domains: [],
+            targetPrefixes: ['10.10.0.0/16'],
+            hasIdentity: false,
+            error: '',
+          ),
+        );
+    vpn = await container.read(vpnOptionsProvider.future);
+    expect(vpn.routeAddress, isNot(contains('10.10.0.0/16')));
   });
 
   test('modules add their routes and bypass domains to the VPN', () async {

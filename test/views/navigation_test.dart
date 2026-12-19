@@ -44,6 +44,7 @@ void main() {
         PageLabel.requests,
         PageLabel.profiles,
         PageLabel.tools,
+        PageLabel.netBird,
       ]);
     }
   });
@@ -65,6 +66,7 @@ void main() {
       PageLabel.proxies,
       PageLabel.profiles,
       PageLabel.tools,
+      PageLabel.netBird,
     ]);
     expect(
       labelsFor(NavigationItemMode.moreFull),
@@ -77,6 +79,7 @@ void main() {
       PageLabel.requests,
       PageLabel.profiles,
       PageLabel.tools,
+      PageLabel.netBird,
     ]);
     expect(
       labelsFor(NavigationItemMode.moreFull, capturing: true),

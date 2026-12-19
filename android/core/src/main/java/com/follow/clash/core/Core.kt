@@ -2,6 +2,7 @@ package com.follow.clash.core
 
 import com.follow.clash.core.mobile.Mobile
 import com.follow.clash.core.mobile.ResultHandler
+import com.follow.clash.core.mobile.SocketProtector
 import com.follow.clash.core.mobile.TunHandler
 import java.net.InetAddress
 import java.net.InetSocketAddress
@@ -21,6 +22,14 @@ object Core {
 
     fun resetNetwork() = Mobile.resetNetwork()
 
+    fun setSocketProtector(protect: (Int) -> Boolean) {
+        Mobile.setSocketProtector(
+            object : SocketProtector {
+                override fun protect(fd: Int): Boolean = protect(fd)
+            },
+        )
+    }
+
     private fun parseInetSocketAddress(address: String): InetSocketAddress {
         val uri = URI("tcp://$address")
         val host = requireNotNull(uri.host) { "Missing host in address: $address" }
@@ -33,6 +42,7 @@ object Core {
         protect: (Int) -> Boolean,
         resolveUid: (protocol: Int, source: InetSocketAddress, target: InetSocketAddress) -> Int,
         resolvePackage: (uid: Int) -> String,
+        allowInbound: (uid: Int) -> Boolean,
         stack: String,
         address: String,
         dns: String,
@@ -56,6 +66,8 @@ object Core {
                 }
 
                 override fun resolvePackage(uid: Int): String = resolvePackage(uid)
+
+                override fun allowInbound(uid: Int): Boolean = allowInbound(uid)
             },
             stack,
             address,

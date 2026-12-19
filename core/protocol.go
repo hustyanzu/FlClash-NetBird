@@ -27,6 +27,9 @@ const (
 	configValidateMethod CoreMethod = "config.validate"
 	configDecryptMethod  CoreMethod = "config.decrypt"
 	configReadMethod     CoreMethod = "config.read"
+	netBirdSetupMethod   CoreMethod = "netbird.setup"
+	netBirdStatusMethod  CoreMethod = "netbird.status"
+	netBirdClearMethod   CoreMethod = "netbird.clear"
 
 	profileBaseMethod        CoreMethod = "profile.base"
 	profileOutboundsMethod   CoreMethod = "profile.outbounds"
@@ -100,6 +103,7 @@ const (
 	RouteChangedMessage   MessageType = "routeChanged"
 	DialerLoopMessage     MessageType = "dialerLoop"
 	RequestTrafficMessage MessageType = "requestTraffic"
+	NetBirdMessage        MessageType = "netbird"
 )
 
 type Message struct {

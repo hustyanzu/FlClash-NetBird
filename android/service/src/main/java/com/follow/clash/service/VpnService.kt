@@ -54,6 +54,20 @@ class VpnService : SystemVpnService(), ManagedService {
         return connectivity?.getConnectionOwnerUid(protocol, source, target) ?: -1
     }
 
+    private fun allowInbound(uid: Int): Boolean {
+        val accessControl = ServiceConfig.vpnOptions?.accessControlProps ?: return true
+        if (!accessControl.enable) return true
+        if (uid < 0) return false
+        val names = packageManager.getPackagesForUid(uid)?.toSet().orEmpty()
+        return when (accessControl.mode) {
+            AccessControlMode.ACCEPT_SELECTED ->
+                names.any { it in accessControl.acceptList || it == packageName }
+
+            AccessControlMode.REJECT_SELECTED ->
+                names.none { it in accessControl.rejectList && it != packageName }
+        }
+    }
+
     private fun resolvePackage(uid: Int): String {
         val cached = uidPackageNameMap[uid]
         if (cached != null) return cached
@@ -163,6 +177,7 @@ class VpnService : SystemVpnService(), ManagedService {
                         protect = this::protect,
                         resolveUid = this::resolveUid,
                         resolvePackage = this::resolvePackage,
+                        allowInbound = this::allowInbound,
                         stack = options.stack,
                         address = options.tunAddress,
                         dns = options.tunDns,

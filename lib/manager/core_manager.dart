@@ -9,6 +9,7 @@ import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/providers/core.dart';
 import 'package:fl_clash/providers/database.dart';
+import 'package:fl_clash/providers/netbird.dart';
 import 'package:fl_clash/providers/route_state.dart';
 import 'package:fl_clash/providers/state.dart';
 import 'package:flutter/widgets.dart';
@@ -71,6 +72,12 @@ class _CoreContainerState extends ConsumerState<CoreManager>
         }
       },
     );
+    ref.listenManual(netBirdSettingProvider, (prev, next) {
+      if (prev != next &&
+          ref.read(coreStatusProvider) == CoreStatus.connected) {
+        unawaited(ref.read(netBirdControllerProvider.notifier).syncToCore());
+      }
+    });
     ref.listenManual(mitmModulesProvider, (prev, next) {
       if (rsFeature &&
           prev?.value != null &&
@@ -93,6 +100,7 @@ class _CoreContainerState extends ConsumerState<CoreManager>
     ref.listenManual(coreStatusProvider, (prev, next) {
       if (next == CoreStatus.connected && prev != CoreStatus.connected) {
         _syncLogStream();
+        unawaited(ref.read(netBirdControllerProvider.notifier).initialize());
       }
       if (prev == CoreStatus.connected && next != CoreStatus.connected) {
         ref.read(requestsProvider.notifier).closeAll();
@@ -125,6 +133,12 @@ class _CoreContainerState extends ConsumerState<CoreManager>
     debouncer.call(FunctionTag.updateDelay, () async {
       proxiesAction.updateGroupsDebounce();
     }, duration: const Duration(milliseconds: 5000));
+  }
+
+  @override
+  void onNetBird(NetBirdRuntimeStatus status) {
+    ref.read(netBirdControllerProvider.notifier).applyStatus(status);
+    super.onNetBird(status);
   }
 
   @override

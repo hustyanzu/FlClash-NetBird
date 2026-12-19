@@ -302,10 +302,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      '휴대폰에서 링크를 받으려면 FlClash가 로컬 네트워크에 접근할 수 있도록 \'근처 기기\' 권한이 필요합니다. 앱 설정에서 켜 주세요.';
+      '휴대폰에서 링크를 받으려면 FlClash-NetBird가 로컬 네트워크에 접근할 수 있도록 \'근처 기기\' 권한이 필요합니다. 앱 설정에서 켜 주세요.';
 
   @override
-  String get sendFromPhonePageTitle => 'FlClash로 링크 보내기';
+  String get sendFromPhonePageTitle => 'FlClash-NetBird로 링크 보내기';
 
   @override
   String get sendFromPhonePageHint => '구독 링크 또는 프록시 공유 링크';
@@ -320,7 +320,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sendFromPhoneConfirmTitle => '휴대폰에서 받은 링크를 가져올까요?';
 
   @override
-  String get shareQrcodeTip => '다른 기기의 FlClash로 스캔하면 이 프로필을 가져올 수 있습니다.';
+  String get shareQrcodeTip =>
+      '다른 기기의 FlClash-NetBird로 스캔하면 이 프로필을 가져올 수 있습니다.';
 
   @override
   String get qrcodeTooLongTip => '이 링크는 너무 길어 QR 코드로 만들 수 없습니다. 링크 복사를 사용하세요.';
@@ -1148,18 +1149,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      'FlClash(이하 \"본 소프트웨어\")를 사용하기 전에 본 고지를 주의 깊게 읽고 충분히 이해해 주세요. \"동의\"를 누르면 아래 내용을 읽고 이해했음을 뜻합니다. 계속하지 않으려면 \"종료\"를 누르세요.';
+      'FlClash-NetBird(이하 \"본 소프트웨어\")를 사용하기 전에 본 고지를 주의 깊게 읽고 충분히 이해해 주세요. \"동의\"를 누르면 아래 내용을 읽고 이해했음을 뜻합니다. 계속하지 않으려면 \"종료\"를 누르세요.';
 
   @override
   String get disclaimerSoftwareTitle => '소프트웨어의 성격';
 
   @override
   String get disclaimerSoftwareContent =>
-      '본 소프트웨어는 Clash.Meta(mihomo) 코어를 기반으로 한 오픈 소스 네트워크 프록시 클라이언트입니다. 구성 관리, 규칙 기반 라우팅, 트래픽 전달과 같은 로컬 도구만 제공합니다.';
+      '이 소프트웨어는 Clash.Meta(mihomo) 코어를 기반으로 NetBird 클라이언트(userspace/netstack 모드)를 통합한 오픈소스 네트워크 프록시 및 메시 클라이언트이며, 설정 관리, 규칙 기반 라우팅, 트래픽 전달, 사용자가 직접 구성한 NetBird 네트워크 접근 등 로컬 도구 기능만 제공합니다.';
 
   @override
   String get disclaimerNoServiceStatement =>
-      '본 소프트웨어 자체는 프록시 서버, 노드, 구독, 네트워크 접속 서비스를 일절 제공하지 않으며, 이러한 서비스의 어떤 제공자와도 제휴, 대리 또는 보증 관계가 없습니다.';
+      '이 소프트웨어 자체는 프록시 서버, 노드, 구독 또는 네트워크 접근을 제공하지 않으며, 그러한 서비스 제공자와 제휴, 대리 또는 보증 관계가 없습니다. 사용자가 구성하는 NetBird 관리 서비스, 릴레이 서비스 및 네트워크는 사용자의 선택과 책임입니다.';
 
   @override
   String get disclaimerUsageTitle => '사용 안내';
@@ -1173,14 +1174,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get disclaimerResponsibilityContent =>
-      '본 소프트웨어의 사용이 거주지에서 적법한지 확인할 책임은 사용자에게 있으며, 본 소프트웨어로 한 모든 행위와 그 결과에 대한 법적 책임은 사용자 본인이 부담합니다.\n\n가져오는 구독, 노드, 구성은 사용자 본인의 선택입니다. 출처의 적법성, 콘텐츠의 안전성, 서비스의 신뢰성은 사용자와 해당 제공자 사이의 문제입니다.';
+      '사용자는 거주 국가 또는 지역에서 이 소프트웨어의 사용이 합법적인지 스스로 확인해야 하며, 이 소프트웨어의 모든 사용과 그 결과에 대해 단독으로 법적 책임을 집니다.\n\n가져온 구독, 노드, 설정과 입력한 NetBird 관리 URL, Setup Key, 접근 제어 및 인바운드 전달 설정은 사용자의 선택과 판단에 따르며, 출처의 적법성, 내용의 안전성, 서비스의 안정성, 인바운드가 로컬 서비스를 노출하는지 여부는 사용자와 해당 제공자가 책임집니다.';
 
   @override
   String get disclaimerThirdPartyTitle => '제3자 콘텐츠';
 
   @override
   String get disclaimerThirdPartyContent =>
-      '구독 링크, 구성 파일, 규칙 세트, 스크립트, 외부 리소스, 외부 링크는 모두 제3자가 제공합니다. 개발자는 이들의 적법성, 정확성, 안전성, 가용성을 심사하거나 보증할 수 없으며 보증하지 않습니다.\n\n제3자 콘텐츠로 인한 데이터 유출, 금전적 손실, 계정 정지 및 기타 손해는 사용자와 해당 제3자 사이에서 해결해야 하며, 개발자는 이에 대해 책임을 지지 않습니다.';
+      '구독 링크, 설정 파일, 규칙 세트, 스크립트, 외부 리소스, 외부 링크, NetBird 관리/시그널/릴레이 서비스 및 NetBird 네트워크의 피어는 모두 제3자가 제공합니다. 개발자는 그 적법성, 정확성, 보안성, 가용성, 트래픽 처리 방식을 검토하거나 보증할 수 없으며 보증하지 않습니다.\n\n제3자 콘텐츠 또는 제3자 네트워크 서비스로 인한 데이터 유출, 재산 손실, 계정 정지 또는 기타 손실은 사용자와 제3자 간에 해결해야 하며, 개발자는 이에 대한 책임을 지지 않습니다.';
 
   @override
   String get disclaimerWarrantyTitle => '보증 부인';
@@ -1201,14 +1202,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get disclaimerPrivacyContent =>
-      '본 소프트웨어는 구독 URL, 노드 정보, 구성 내용, 방문한 웹사이트, 연결 기록, 트래픽 내용, 로그를 수집하거나 업로드하지 않습니다. 이 데이터는 사용자의 기기에만 저장되며 개발자는 접근할 수 없습니다.\n\n본 소프트웨어는 프로필을 업데이트할 때 사용자가 입력한 구독 URL을 가져오거나 업데이트를 확인할 때 GitHub에 접속하는 등 기능이 필요할 때만 네트워크에 접속합니다.\n\n본 소프트웨어에는 어떤 플랫폼에서도 분석 또는 비정상 종료 보고 서비스가 포함되어 있지 않습니다.';
+      '이 소프트웨어는 구독 주소, 노드 정보, 설정 내용, 방문한 웹사이트, 연결 기록, 트래픽 내용 및 로그를 수집하거나 업로드하지 않습니다. 이러한 데이터는 기기에만 저장되며 개발자는 접근할 수 없습니다. NetBird Setup Key는 시스템 보안 저장소에 보관되며 NetBird가 활성화된 경우 사용자가 구성한 관리 서비스에 연결할 때만 사용됩니다.\n\n이 소프트웨어는 해당 기능을 사용할 때만 외부 네트워크에 접속합니다. 예를 들어 프로필 업데이트 시 사용자가 제공한 구독 주소를 가져올 때, 또는 NetBird 활성화 시 사용자가 구성한 관리, 시그널, 릴레이 및 피어 서비스에 연결할 때입니다. 이러한 연결에서 교환되는 정보는 해당 서비스 제공자의 개인정보 처리방침을 따릅니다.\n\n이 소프트웨어는 모든 플랫폼에서 분석 또는 충돌 보고 서비스를 포함하지 않습니다.';
 
   @override
   String get disclaimerLicenseTitle => '오픈 소스 라이선스';
 
   @override
   String get disclaimerLicenseContent =>
-      '본 소프트웨어는 GPL-3.0 라이선스로 공개된 오픈 소스입니다. 이 라이선스에 따라 실행, 연구, 수정, 배포할 수 있으며, 본 소프트웨어나 그 수정본을 배포할 때는 마찬가지로 GPL-3.0으로 소스 코드를 제공하고 원래의 저작권 고지를 유지해야 합니다.\n\n본 소프트웨어에 포함된 서드파티 구성 요소(Clash.Meta 코어 포함)는 각자의 라이선스를 따릅니다. 다른 사람이 수정하거나 배포한 버전에서 생긴 문제에 대해 원저작자는 책임지지 않습니다.';
+      '이 소프트웨어는 GPL-3.0 라이선스로 오픈소스화되어 있습니다. 해당 라이선스에 따라 실행, 연구, 수정 및 배포할 수 있으며, 이 소프트웨어 또는 수정한 버전을 배포할 때는 GPL-3.0에 따라 소스 코드를 제공하고 원래 저작권 고지를 유지해야 합니다.\n\n이 소프트웨어에 포함된 제3자 구성요소(Clash.Meta 코어, NetBird 클라이언트, wireguard-go, anet 등)는 각자의 오픈소스 라이선스 및 상표 정책을 따릅니다. 이 소프트웨어를 수정하거나 배포한 버전에서 발생하는 문제에 대해 원저자는 책임지지 않습니다.';
 
   @override
   String get disclaimerChangesTitle => '본 문서의 변경';
@@ -2119,7 +2120,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      '헬퍼 서비스를 사용할 수 없어 TUN 모드를 켤 수 없습니다. FlClash를 다시 설치하여 복구하세요.';
+      '헬퍼 서비스를 사용할 수 없어 TUN 모드를 켤 수 없습니다. FlClash-NetBird를 다시 설치하여 복구하세요.';
 
   @override
   String get tunAuthorizationFailed => 'TUN 권한을 얻지 못해 끄기로 되돌렸습니다.';
@@ -2129,12 +2130,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows에서 FlClashCore.exe 실행을 거부했습니다(오류 $code). Smart App Control이나 AppLocker와 같은 앱 제어 정책이 서명되지 않은 프로그램을 차단합니다. 해당 정책에서 FlClash를 허용하거나 정책을 끈 후 다시 시도하세요.';
+    return 'Windows에서 FlClashCore.exe 실행을 거부했습니다(오류 $code). Smart App Control이나 AppLocker와 같은 앱 제어 정책이 서명되지 않은 프로그램을 차단합니다. 해당 정책에서 FlClash-NetBird를 허용하거나 정책을 끈 후 다시 시도하세요.';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      '서명되지 않아 Windows Smart App Control이 FlClashCore.exe를 차단했습니다. Windows 보안 → 앱 및 브라우저 컨트롤 → Smart App Control 설정에서 끔을 선택한 후 FlClash를 다시 시작하세요. Smart App Control은 Windows를 다시 설치하지 않으면 다시 켤 수 없습니다.';
+      '서명되지 않아 Windows Smart App Control이 FlClashCore.exe를 차단했습니다. Windows 보안 → 앱 및 브라우저 컨트롤 → Smart App Control 설정에서 끔을 선택한 후 FlClash-NetBird를 다시 시작하세요. Smart App Control은 Windows를 다시 설치하지 않으면 다시 켤 수 없습니다.';
 
   @override
   String get hideFromList => '목록에서 숨기기';
@@ -2942,7 +2943,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'FlClash를 시작하는 중 오류가 발생하여 계속할 수 없습니다. 세부 정보를 복사하여 문제를 보고하세요. 문제가 계속되면 데이터를 지우면 대개 앱이 다시 시작됩니다.';
+      'FlClash-NetBird를 시작하는 중 오류가 발생하여 계속할 수 없습니다. 세부 정보를 복사하여 문제를 보고하세요. 문제가 계속되면 데이터를 지우면 대개 앱이 다시 시작됩니다.';
 
   @override
   String get errorDetails => '오류 세부 정보';
@@ -3544,7 +3545,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      '켜면 FlClash가 복호화되는 호스트로 보내는 모든 내용을 읽을 수 있습니다(쿠키와 비밀번호 포함). 재작성이 필요한 호스트에만 켜세요.';
+      '켜면 FlClash-NetBird가 복호화되는 호스트로 보내는 모든 내용을 읽을 수 있습니다(쿠키와 비밀번호 포함). 재작성이 필요한 호스트에만 켜세요.';
 
   @override
   String get generateCertificate => '인증서 생성';
@@ -3554,7 +3555,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      '새 인증서가 현재 인증서를 대체하며, FlClash는 가능한 경우 현재 인증서를 이 기기의 신뢰할 수 있는 루트에서 제거합니다. 현재 인증서를 신뢰하는 다른 모든 기기에는 새 인증서를 설치해야 합니다.';
+      '새 인증서가 현재 인증서를 대체하며, FlClash-NetBird는 가능한 경우 현재 인증서를 이 기기의 신뢰할 수 있는 루트에서 제거합니다. 현재 인증서를 신뢰하는 다른 모든 기기에는 새 인증서를 설치해야 합니다.';
 
   @override
   String get exportCertificate => '인증서 내보내기';
@@ -3662,7 +3663,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return '이전 인증서 $name이(가) 시스템의 신뢰할 수 있는 인증서에 남아 있습니다. 루트 관리자에서 FlClash의 루트 권한을 허용한 뒤 다시 생성하거나, 그곳에서 \'FlClash MITM CA\' 모듈을 제거하고 다시 시작하세요.';
+    return '이전 인증서 $name이(가) 시스템의 신뢰할 수 있는 인증서에 남아 있습니다. 루트 관리자에서 FlClash-NetBird의 루트 권한을 허용한 뒤 다시 생성하거나, 그곳에서 \'FlClash MITM CA\' 모듈을 제거하고 다시 시작하세요.';
   }
 
   @override
@@ -3688,14 +3689,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      '인증서는 루트 모듈 \'FlClash MITM CA\'가 시스템에 추가했습니다. 루트 관리자에서 FlClash의 루트 권한을 허용한 뒤 다시 시도하거나, 그곳에서 모듈을 제거하고 다시 시작하세요.';
+      '인증서는 루트 모듈 \'FlClash MITM CA\'가 시스템에 추가했습니다. 루트 관리자에서 FlClash-NetBird의 루트 권한을 허용한 뒤 다시 시도하거나, 그곳에서 모듈을 제거하고 다시 시작하세요.';
 
   @override
   String get mitmDecryptHost => '이 호스트 복호화';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return '$host을(를) 호스트 이름 목록에 추가할까요? FlClash가 쿠키와 비밀번호를 포함해 이 호스트로 보내는 내용을 읽을 수 있습니다.';
+    return '$host을(를) 호스트 이름 목록에 추가할까요? FlClash-NetBird가 쿠키와 비밀번호를 포함해 이 호스트로 보내는 내용을 읽을 수 있습니다.';
   }
 
   @override
@@ -3841,22 +3842,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmSkipDeviceRule =>
-      '이 규칙에는 FlClash가 읽을 수 없는 기기 또는 네트워크 정보가 필요합니다';
+      '이 규칙에는 FlClash-NetBird가 읽을 수 없는 기기 또는 네트워크 정보가 필요합니다';
 
   @override
   String get mitmSkipRequirement => '이 기기는 이 줄의 사용 조건을 충족하지 않습니다';
 
   @override
-  String get mitmSkipManagedCa => 'CA 인증서는 FlClash가 관리하며 모듈이 변경할 수 없습니다';
+  String get mitmSkipManagedCa =>
+      'CA 인증서는 FlClash-NetBird가 관리하며 모듈이 변경할 수 없습니다';
 
   @override
   String get mitmSkipProxies => '모듈은 프록시와 프록시 그룹을 변경할 수 없습니다';
 
   @override
-  String get mitmSkipAppOnly => '원래 앱에만 있는 기능으로, FlClash에는 대응하는 항목이 없습니다';
+  String get mitmSkipAppOnly =>
+      '원래 앱에만 있는 기능으로, FlClash-NetBird에는 대응하는 항목이 없습니다';
 
   @override
-  String get mitmSkipReflect => 'FlClash는 패킷을 보낸 쪽으로 되돌려 보낼 수 없습니다';
+  String get mitmSkipReflect => 'FlClash-NetBird는 패킷을 보낸 쪽으로 되돌려 보낼 수 없습니다';
 
   @override
   String get mitmSkipConditional => '조건부 재작성은 지원되지 않습니다';
@@ -4009,7 +4012,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updateNotVerified => '다운로드한 업데이트를 확인할 수 없습니다.';
 
   @override
-  String get updateRestartTip => '업데이트를 설치하기 위해 FlClash가 종료되며, 완료되면 다시 열립니다.';
+  String get updateRestartTip =>
+      '업데이트를 설치하기 위해 FlClash-NetBird가 종료되며, 완료되면 다시 열립니다.';
 
   @override
   String get updateDownloadFailed => '업데이트를 다운로드할 수 없습니다.';
@@ -4161,4 +4165,63 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get httpConditionTip =>
       '같은 필드의 조건은 하나만 맞으면 되고, 다른 필드의 조건은 모두 맞아야 합니다.';
+
+  @override
+  String get netBird => 'NetBird';
+
+  @override
+  String get enableNetBird => 'NetBird 사용';
+
+  @override
+  String get netBirdManagementUrl => '관리 URL';
+
+  @override
+  String get netBirdDeviceName => '기기 이름';
+
+  @override
+  String get netBirdSetupKey => '설정 키';
+
+  @override
+  String get netBirdSetupKeyConfigured => '설정됨';
+
+  @override
+  String get netBirdSetupKeyNotConfigured => '설정 안 됨';
+
+  @override
+  String get netBirdSetupKeyRequired => '설정 키가 필요합니다';
+
+  @override
+  String get netBirdConnecting => '연결 중';
+
+  @override
+  String get netBirdNotRunning => '실행 안 됨';
+
+  @override
+  String get netBirdDisabled => '사용 안 함';
+
+  @override
+  String get netBirdInbound => '인바운드 활성화';
+
+  @override
+  String get netBirdInboundSubtitle => '(동일한 접근 제어 사용)';
+
+  @override
+  String get netBirdClearCredentials => '자격 증명 삭제';
+
+  @override
+  String get netBirdClearCredentialsSubtitle =>
+      '이 기기에 저장된 Setup Key와 NetBird 피어 ID를 삭제합니다. NetBird 패널의 기기는 삭제되지 않습니다.';
+
+  @override
+  String get netBirdClearCredentialsConfirm =>
+      'NetBird를 중지하고 이 기기의 Setup Key와 NetBird 피어 ID를 삭제합니다.\n\nNetBird 패널의 기기는 삭제되지 않으므로 필요하면 직접 삭제하세요. 다시 활성화하려면 새 Setup Key가 필요합니다.';
+
+  @override
+  String get netBirdCredentialsCleared => 'NetBird 자격 증명이 삭제되었습니다';
+
+  @override
+  String get originalProject => '원본 프로젝트';
+
+  @override
+  String get netBirdForkDesc => 'NetBird 클라이언트가 내장된 FlClash 포크입니다.';
 }

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/common.dart';
 import 'package:fl_clash/providers/action.dart';
 import 'package:fl_clash/providers/app.dart';
@@ -58,16 +57,6 @@ class DeveloperView extends ConsumerWidget {
                 return;
               }
               unawaited(coreAction.crash());
-            },
-          ),
-        if (selfUpdateAsset != null)
-          ListItem(
-            title: Text(appLocalizations.updateDownloadTest),
-            onTap: () {
-              if (ref.read(loadingProvider(LoadingTag.checkUpdate))) return;
-              unawaited(
-                ref.read(commonActionProvider.notifier).testUpdateDownload(),
-              );
             },
           ),
         ListItem(

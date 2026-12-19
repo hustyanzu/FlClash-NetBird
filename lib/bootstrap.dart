@@ -160,7 +160,6 @@ class Bootstrap {
     unawaited(
       _container.read(commonActionProvider.notifier).settleUpdateDownloads(),
     );
-    unawaited(_container.read(commonActionProvider.notifier).autoCheckUpdate());
     unawaited(
       autoLaunch?.updateStatus(_container.read(appSettingProvider).autoLaunch),
     );
@@ -181,6 +180,7 @@ class Bootstrap {
       );
     }
     await _container.read(coreActionProvider.notifier).startCore();
+    await _container.read(netBirdControllerProvider.notifier).initialize();
     if (!_bootDecision.isDegraded) {
       await _container.read(setupActionProvider.notifier).initStatus();
     }

@@ -192,6 +192,9 @@ var methodHandlers = map[CoreMethod]methodHandler{
 	configValidateMethod: withArguments(handleValidateConfig),
 	configDecryptMethod:  withFallible(handleDecryptConfig),
 	configReadMethod:     withFallible(handleReadConfig),
+	netBirdSetupMethod:   command(handleNetBirdSetup),
+	netBirdStatusMethod:  withoutArguments(handleGetNetBirdStatus),
+	netBirdClearMethod:   fallibleWithoutArguments(handleClearNetBird),
 
 	profileBaseMethod:        withFallible(handleGetProfileBase),
 	profileOutboundsMethod:   withFallible(handleGetProfileOutbounds),

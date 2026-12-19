@@ -1,5 +1,9 @@
 package com.follow.clash.plugins
 
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.os.ParcelFileDescriptor
 import com.follow.clash.ServiceController
 import com.follow.clash.ServiceState
 import com.follow.clash.StartFailure
@@ -32,8 +36,10 @@ class ServicePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         // The main thread is also Flutter's UI thread, where "init" would load it.
         scope.launch {
-            runCatching { Core.load() }
-                .onFailure { error -> GlobalState.log("Unable to load the Core: $error") }
+            runCatching {
+                Core.load()
+                Core.setSocketProtector(::protectSocket)
+            }.onFailure { error -> GlobalState.log("Unable to load the Core: $error") }
         }
         messenger = binding.binaryMessenger
         channel = MethodChannel(messenger, SERVICE_CHANNEL)
@@ -46,6 +52,32 @@ class ServicePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
             messenger.makeBackgroundTaskQueue(),
         )
         coreChannel.setMethodCallHandler(::onCoreMethodCall)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun protectSocket(fd: Int): Boolean {
+        val manager = GlobalState.application.getSystemService(ConnectivityManager::class.java) ?: return false
+        val network = underlyingNetwork(manager) ?: return false
+        val descriptor = runCatching { ParcelFileDescriptor.adoptFd(fd) }.getOrNull() ?: return false
+        return try {
+            network.bindSocket(descriptor.fileDescriptor)
+            true
+        } catch (_: Exception) {
+            false
+        } finally {
+            runCatching { descriptor.detachFd() }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun underlyingNetwork(manager: ConnectivityManager): Network? {
+        val candidates = runCatching { manager.allNetworks.toList() }.getOrDefault(emptyList()) +
+            listOfNotNull(manager.activeNetwork)
+        return candidates.firstOrNull { network ->
+            val capabilities = manager.getNetworkCapabilities(network) ?: return@firstOrNull false
+            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+        } ?: manager.activeNetwork
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
@@ -107,17 +139,15 @@ class ServicePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
 
     private fun syncState(call: MethodCall, result: MethodChannel.Result) {
         val data = call.arguments as? String
-        scope.launch {
-            val state = runCatching {
-                gson.fromJson(data, SharedState::class.java)
-            }.getOrNull()
-            if (state == null) {
-                result.success("Invalid shared state")
-                return@launch
-            }
-            ServiceState.syncSharedState(state)
-            result.success("")
+        val state = runCatching {
+            gson.fromJson(data, SharedState::class.java)
+        }.getOrNull()
+        if (state == null) {
+            result.success("Invalid shared state")
+            return
         }
+        ServiceState.syncSharedState(state)
+        result.success("")
     }
 
     private fun start(call: MethodCall, result: MethodChannel.Result) {
@@ -128,8 +158,10 @@ class ServicePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
 
     private fun stop(call: MethodCall, result: MethodChannel.Result) {
         commandRevision = call.arguments as? Int ?: commandRevision
-        ServiceState.requestStop()
-        result.success(true)
+        scope.launch {
+            ServiceState.requestStop().await()
+            result.success(true)
+        }
     }
 
     // Read on the platform thread, where start and stop arrive: revision and intent are one instant.

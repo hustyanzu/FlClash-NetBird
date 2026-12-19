@@ -9,7 +9,8 @@ import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:flutter/widgets.dart';
 
-const appName = 'FlClash';
+const appName = 'FlClash-NetBird';
+const forkName = appName;
 const appHelperService = 'FlClashHelperService';
 const coreManifestName = 'manifest.json';
 const browserUa =
@@ -37,7 +38,7 @@ const safeModeBuild = bool.fromEnvironment('SAFE_MODE');
 /// turning it on, so a check must take a form that tool reads.
 const rsFeature = false;
 
-const disclaimerVersion = 1;
+const disclaimerVersion = 3;
 
 String _randomPipeId() {
   final random = Random.secure();
@@ -137,7 +138,8 @@ const configKey = 'config';
 const systemDnsRecordKey = 'system_dns_record';
 const bootRecordKey = 'boot_record';
 const appliedConfigMd5Key = 'applied_config_md5';
-const repository = 'chen08209/FlClash';
+const repository = 'hustyanzu/FlClash-NetBird';
+const originalRepository = 'concord-net/FlClash';
 const maxMobileWidth = 600;
 const maxLaptopWidth = 840;
 const defaultTestUrl = 'https://www.gstatic.com/generate_204';

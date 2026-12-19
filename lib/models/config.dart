@@ -110,6 +110,7 @@ const defaultAppSettingProps = AppSettingProps();
 const defaultVpnProps = VpnProps();
 const defaultAuthenticationProps = AuthenticationProps();
 const defaultNetworkProps = NetworkProps();
+const defaultNetBirdProps = NetBirdProps();
 const defaultProxiesStyleProps = ProxiesStyleProps();
 const defaultWindowProps = WindowProps();
 const defaultAccessControlProps = AccessControlProps();
@@ -280,7 +281,7 @@ abstract class AppSettingProps with _$AppSettingProps {
     @JsonKey(readValue: _readTabAnimation)
     TabAnimation tabAnimation,
     @Default(true) bool floatingNavigationBar,
-    @Default(true) bool autoCheckUpdate,
+    @Default(false) bool autoCheckUpdate,
     @Default(UpdateChannel.stable) UpdateChannel updateChannel,
     @Default(true)
     @JsonKey(readValue: _readSidebarExpanded)
@@ -405,6 +406,19 @@ abstract class AuthenticationProps with _$AuthenticationProps {
 extension AuthenticationPropsExt on AuthenticationProps {
   List<String> get credentials =>
       enable && username.isNotEmpty ? ['$username:$password'] : [];
+}
+
+@freezed
+abstract class NetBirdProps with _$NetBirdProps {
+  const factory NetBirdProps({
+    @Default(false) bool enable,
+    @Default('') String managementUrl,
+    @Default('FlClash') String deviceName,
+    @Default(true) bool inbound,
+  }) = _NetBirdProps;
+
+  factory NetBirdProps.fromJson(Map<String, Object?>? json) =>
+      json == null ? defaultNetBirdProps : _$NetBirdPropsFromJson(json);
 }
 
 @freezed
@@ -538,6 +552,7 @@ abstract class Config with _$Config {
     DAVProps? davProps,
     @Default(defaultNetworkProps) NetworkProps networkProps,
     @Default(defaultVpnProps) VpnProps vpnProps,
+    @Default(defaultNetBirdProps) NetBirdProps netBirdProps,
     @JsonKey(fromJson: ThemeProps.safeFromJson) required ThemeProps themeProps,
     @Default(defaultProxiesStyleProps) ProxiesStyleProps proxiesStyleProps,
     // A new key opens every window once at defaultWindowSize.

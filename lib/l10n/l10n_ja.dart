@@ -303,10 +303,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      'スマートフォンからリンクを受け取るには、FlClash がローカルネットワークにアクセスするための「付近のデバイス」権限が必要です。アプリの設定でオンにしてください。';
+      'スマートフォンからリンクを受け取るには、FlClash-NetBird がローカルネットワークにアクセスするための「付近のデバイス」権限が必要です。アプリの設定でオンにしてください。';
 
   @override
-  String get sendFromPhonePageTitle => 'FlClash にリンクを送信';
+  String get sendFromPhonePageTitle => 'FlClash-NetBird にリンクを送信';
 
   @override
   String get sendFromPhonePageHint => 'サブスクリプションリンクまたはプロキシ共有リンク';
@@ -321,7 +321,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sendFromPhoneConfirmTitle => 'スマートフォンから届いたリンクをインポートしますか？';
 
   @override
-  String get shareQrcodeTip => '別のデバイスの FlClash でスキャンすると、このプロファイルをインポートできます。';
+  String get shareQrcodeTip =>
+      '別のデバイスの FlClash-NetBird でスキャンすると、このプロファイルをインポートできます。';
 
   @override
   String get qrcodeTooLongTip => 'このリンクは長すぎて QR コードにできません。「リンクをコピー」を使ってください。';
@@ -1148,18 +1149,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      'FlClash（以下「本ソフトウェア」）を使用する前に、本声明をよくお読みのうえ十分に理解してください。「同意する」をタップすると、以下の内容を読み理解したことになります。続行しない場合は「終了」をタップしてください。';
+      'FlClash-NetBird（以下「本ソフトウェア」）を使用する前に、本声明をよくお読みのうえ十分に理解してください。「同意する」をタップすると、以下の内容を読み理解したことになります。続行しない場合は「終了」をタップしてください。';
 
   @override
   String get disclaimerSoftwareTitle => 'ソフトウェアの性質';
 
   @override
   String get disclaimerSoftwareContent =>
-      '本ソフトウェアは Clash.Meta（mihomo）コアをベースとしたオープンソースのネットワークプロキシクライアントであり、設定管理、ルールによる振り分け、トラフィック転送などのローカルツール機能のみを提供します。';
+      '本ソフトウェアは、Clash.Meta（mihomo）コアをベースに NetBird クライアント（userspace/netstack モード）を統合したオープンソースのネットワークプロキシ／メッシュクライアントであり、設定管理、ルールベースのルーティング、トラフィック転送、およびユーザー自身が設定した NetBird ネットワークへの接続などのローカルツール機能のみを提供します。';
 
   @override
   String get disclaimerNoServiceStatement =>
-      '本ソフトウェア自体は、プロキシサーバー、ノード、サブスクリプション、ネットワーク接続サービスを一切提供しておらず、それらのサービス提供者と提携、代理、保証の関係はありません。';
+      '本ソフトウェア自体は、プロキシサーバー、ノード、サブスクリプション、ネットワークアクセスを提供しておらず、それらの提供者との提携、代理、保証関係もありません。ユーザーが設定する NetBird 管理サービス、リレーサービス、ネットワークはユーザー自身の選択と責任によります。';
 
   @override
   String get disclaimerUsageTitle => '使用について';
@@ -1173,14 +1174,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get disclaimerResponsibilityContent =>
-      'お住まいの国または地域で本ソフトウェアの使用が合法であることはご自身で確認する必要があり、本ソフトウェアを使用したすべての行為とその結果について、ご自身が単独で法的責任を負います。\n\nインポートするサブスクリプション、ノード、設定はご自身の判断で選択したものです。その出所の適法性、内容の安全性、サービスの安定性については、利用者と各提供者の間で解決してください。';
+      'ユーザーは、本ソフトウェアを利用する地域で合法であることを自ら確認し、本ソフトウェアの利用とその結果について単独で法的責任を負います。\n\nインポートしたサブスクリプション、ノード、設定、および入力した NetBird 管理 URL、Setup Key、アクセス制御、インバウンド転送設定はユーザー自身の選択と判断によるもので、その出所の合法性、内容の安全性、サービスの安定性、インバウンドがローカルサービスを公開するかどうかは、ユーザーと各提供者が責任を負います。';
 
   @override
   String get disclaimerThirdPartyTitle => 'サードパーティのコンテンツ';
 
   @override
   String get disclaimerThirdPartyContent =>
-      'サブスクリプションリンク、設定ファイル、ルールセット、スクリプト、外部リソース、外部リンクはすべて第三者が提供するものであり、開発者はその適法性、正確性、安全性、可用性を審査または保証することはできず、また行いません。\n\nサードパーティのコンテンツの使用に起因する情報漏えい、財産上の損失、アカウント停止その他の損失は、利用者と第三者の間で解決するものとし、開発者は一切責任を負いません。';
+      'サブスクリプションリンク、設定ファイル、ルールセット、スクリプト、外部リソース、外部リンク、NetBird 管理／シグナル／リレーサービス、および NetBird ネットワーク内のピアはすべて第三者提供です。開発者はそれらの合法性、正確性、安全性、可用性、トラフィック処理を審査または保証できず、また保証しません。\n\n第三者コンテンツや第三者ネットワークサービスに起因するデータ漏洩、金銭的損失、アカウント停止、その他の損失は、ユーザーと第三者の間で解決するものとし、開発者は責任を負いません。';
 
   @override
   String get disclaimerWarrantyTitle => '無保証';
@@ -1201,14 +1202,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get disclaimerPrivacyContent =>
-      '本ソフトウェアは、サブスクリプション URL、ノード情報、設定内容、閲覧したウェブサイト、接続記録、通信内容、ログを収集またはアップロードしません。これらのデータは端末内にのみ保存され、開発者がアクセスすることはできません。\n\n本ソフトウェアが外部ネットワークにアクセスするのは、プロファイル更新時に指定されたサブスクリプション URL へアクセスする場合や、アップデート確認時に GitHub へアクセスする場合など、該当する機能を使用したときのみです。\n\n本ソフトウェアには、どのプラットフォームでも統計やクラッシュレポートのサービスは一切組み込まれていません。';
+      '本ソフトウェアは、サブスクリプション URL、ノード情報、設定内容、閲覧サイト、接続記録、トラフィック内容、ログを収集またはアップロードしません。これらのデータは端末内にのみ保存され、開発者はアクセスできません。NetBird の Setup Key はシステムのセキュアストレージに保存され、NetBird を有効にした際にユーザーが設定した管理サービスへの接続にのみ使用されます。\n\n本ソフトウェアは、対応機能を利用する場合にのみ外部ネットワークにアクセスします。例えば、プロフィール更新時にユーザーが指定したサブスクリプション URL を取得する場合や、NetBird を有効にした際にユーザーが設定した管理、シグナル、リレー、ピアサービスへ接続する場合です。これらの接続でやり取りされる情報は、各サービス提供者のプライバシーポリシーに従います。\n\n本ソフトウェアは、すべてのプラットフォームで分析やクラッシュレポートサービスを組み込んでいません。';
 
   @override
   String get disclaimerLicenseTitle => 'オープンソースライセンス';
 
   @override
   String get disclaimerLicenseContent =>
-      '本ソフトウェアは GPL-3.0 ライセンスのもとで公開されたオープンソースソフトウェアです。同ライセンスに従って実行、研究、改変、配布することができます。本ソフトウェアまたはその改変版を配布する場合は、同じく GPL-3.0 のもとでソースコードを提供し、元の著作権表示を保持する必要があります。\n\n本ソフトウェアに含まれるサードパーティコンポーネント（Clash.Meta コアを含む）は、それぞれのライセンスに従います。他者が改変または配布したバージョンにより生じた問題について、原作者は責任を負いません。';
+      '本ソフトウェアは GPL-3.0 ライセンスでオープンソース化されています。このライセンスに基づき、実行、研究、変更、配布ができます。本ソフトウェアまたは変更版を配布する場合は、GPL-3.0 に基づきソースコードを提供し、元の著作権表示を保持する必要があります。\n\n本ソフトウェアに含まれる第三者コンポーネント（Clash.Meta コア、NetBird クライアント、wireguard-go、anet など）は、それぞれのオープンソースライセンスおよび商標ポリシーに従います。本ソフトウェアを変更または配布した版に起因する問題について、原作者は責任を負いません。';
 
   @override
   String get disclaimerChangesTitle => '本声明の変更';
@@ -2070,7 +2071,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      'Helper サービスが利用できないため、TUN モードを有効にできません。FlClash を再インストールしてください。';
+      'Helper サービスが利用できないため、TUN モードを有効にできません。FlClash-NetBird を再インストールしてください。';
 
   @override
   String get tunAuthorizationFailed => 'TUN の権限を取得できなかったため、オフにしました。';
@@ -2080,12 +2081,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows が FlClashCore.exe の実行を拒否しました（エラー $code）。スマート アプリ コントロールや AppLocker などのアプリ制御ポリシーは未署名のプログラムをブロックします。ポリシーで FlClash を許可するか、ポリシーを無効にしてから再試行してください。';
+    return 'Windows が FlClashCore.exe の実行を拒否しました（エラー $code）。スマート アプリ コントロールや AppLocker などのアプリ制御ポリシーは未署名のプログラムをブロックします。ポリシーで FlClash-NetBird を許可するか、ポリシーを無効にしてから再試行してください。';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      'Windows のスマート アプリ コントロールが、署名されていない FlClashCore.exe をブロックしました。Windows セキュリティ → アプリとブラウザーの制御 → スマート アプリ コントロールの設定で「オフ」を選び、FlClash を再起動してください。一度オフにすると、Windows を再インストールしない限り再度オンにはできません。';
+      'Windows のスマート アプリ コントロールが、署名されていない FlClashCore.exe をブロックしました。Windows セキュリティ → アプリとブラウザーの制御 → スマート アプリ コントロールの設定で「オフ」を選び、FlClash-NetBird を再起動してください。一度オフにすると、Windows を再インストールしない限り再度オンにはできません。';
 
   @override
   String get hideFromList => 'リストから隠す';
@@ -2894,7 +2895,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'FlClash の起動中にエラーが発生したため、続行できません。詳細をコピーして問題を報告できます。繰り返し発生する場合は、データを消去すると起動できるようになることがあります。';
+      'FlClash-NetBird の起動中にエラーが発生したため、続行できません。詳細をコピーして問題を報告できます。繰り返し発生する場合は、データを消去すると起動できるようになることがあります。';
 
   @override
   String get errorDetails => 'エラーの詳細';
@@ -3468,7 +3469,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      'オンにすると、FlClash は復号するホストに送られるすべての内容（Cookie やパスワードを含む）を読み取れます。書き換えが必要なホストに限ってオンにしてください。';
+      'オンにすると、FlClash-NetBird は復号するホストに送られるすべての内容（Cookie やパスワードを含む）を読み取れます。書き換えが必要なホストに限ってオンにしてください。';
 
   @override
   String get generateCertificate => '証明書を生成';
@@ -3478,7 +3479,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      '新しい証明書が現在の証明書を置き換えます。FlClash は可能な場合、現在の証明書をこのデバイスの信頼されたルートから削除します。現在の証明書を信頼している他のデバイスには、新しい証明書をインストールする必要があります。';
+      '新しい証明書が現在の証明書を置き換えます。FlClash-NetBird は可能な場合、現在の証明書をこのデバイスの信頼されたルートから削除します。現在の証明書を信頼している他のデバイスには、新しい証明書をインストールする必要があります。';
 
   @override
   String get exportCertificate => '証明書をエクスポート';
@@ -3587,7 +3588,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return '古い証明書 $name はシステムの信頼された証明書に残っています。root マネージャーで FlClash に root を許可してから再生成するか、そこで「FlClash MITM CA」モジュールを削除して再起動してください。';
+    return '古い証明書 $name はシステムの信頼された証明書に残っています。root マネージャーで FlClash-NetBird に root を許可してから再生成するか、そこで「FlClash MITM CA」モジュールを削除して再起動してください。';
   }
 
   @override
@@ -3612,14 +3613,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      'この証明書は root モジュール「FlClash MITM CA」によってシステムに追加されています。root マネージャーで FlClash に root を許可してからもう一度試すか、そこでモジュールを削除して再起動してください。';
+      'この証明書は root モジュール「FlClash MITM CA」によってシステムに追加されています。root マネージャーで FlClash-NetBird に root を許可してからもう一度試すか、そこでモジュールを削除して再起動してください。';
 
   @override
   String get mitmDecryptHost => 'このホストを復号';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return '$host をホスト名リストに追加しますか？FlClash は Cookie やパスワードを含め、このホストに送られる内容を読み取れるようになります。';
+    return '$host をホスト名リストに追加しますか？FlClash-NetBird は Cookie やパスワードを含め、このホストに送られる内容を読み取れるようになります。';
   }
 
   @override
@@ -3764,22 +3765,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mitmSkipFinalRule => 'モジュールのルールは先頭に入るため、最終ルールは以降のすべてのルールを隠してしまいます';
 
   @override
-  String get mitmSkipDeviceRule => 'このルールには FlClash が読み取れないデバイスやネットワークの情報が必要です';
+  String get mitmSkipDeviceRule =>
+      'このルールには FlClash-NetBird が読み取れないデバイスやネットワークの情報が必要です';
 
   @override
   String get mitmSkipRequirement => 'この行の使用条件をこのデバイスは満たしていません';
 
   @override
-  String get mitmSkipManagedCa => 'CA 証明書は FlClash が管理しており、モジュールからは変更できません';
+  String get mitmSkipManagedCa =>
+      'CA 証明書は FlClash-NetBird が管理しており、モジュールからは変更できません';
 
   @override
   String get mitmSkipProxies => 'モジュールはプロキシやプロキシグループを変更できません';
 
   @override
-  String get mitmSkipAppOnly => '元のアプリ固有の機能で、FlClash には対応するものがありません';
+  String get mitmSkipAppOnly => '元のアプリ固有の機能で、FlClash-NetBird には対応するものがありません';
 
   @override
-  String get mitmSkipReflect => 'FlClash はパケットを送信元へ折り返せません';
+  String get mitmSkipReflect => 'FlClash-NetBird はパケットを送信元へ折り返せません';
 
   @override
   String get mitmSkipConditional => '条件付きの書き換えには対応していません';
@@ -3931,7 +3934,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get updateNotVerified => 'ダウンロードした更新を検証できませんでした。';
 
   @override
-  String get updateRestartTip => '更新をインストールするため FlClash を終了し、完了後に再び起動します。';
+  String get updateRestartTip =>
+      '更新をインストールするため FlClash-NetBird を終了し、完了後に再び起動します。';
 
   @override
   String get updateDownloadFailed => '更新をダウンロードできませんでした。';
@@ -4083,4 +4087,63 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get httpConditionTip => '同じフィールドの条件はいずれか一つ、異なるフィールドの条件はすべてに一致します。';
+
+  @override
+  String get netBird => 'NetBird';
+
+  @override
+  String get enableNetBird => 'NetBird を有効にする';
+
+  @override
+  String get netBirdManagementUrl => '管理 URL';
+
+  @override
+  String get netBirdDeviceName => 'デバイス名';
+
+  @override
+  String get netBirdSetupKey => 'セットアップキー';
+
+  @override
+  String get netBirdSetupKeyConfigured => '設定済み';
+
+  @override
+  String get netBirdSetupKeyNotConfigured => '未設定';
+
+  @override
+  String get netBirdSetupKeyRequired => 'セットアップキーは必須です';
+
+  @override
+  String get netBirdConnecting => '接続中';
+
+  @override
+  String get netBirdNotRunning => '停止中';
+
+  @override
+  String get netBirdDisabled => '無効';
+
+  @override
+  String get netBirdInbound => 'インバウンドを有効にする';
+
+  @override
+  String get netBirdInboundSubtitle => '（同じアクセス制御を使用）';
+
+  @override
+  String get netBirdClearCredentials => '認証情報を削除';
+
+  @override
+  String get netBirdClearCredentialsSubtitle =>
+      'この端末に保存された Setup Key と NetBird ピア ID を削除します。NetBird パネルのデバイスは削除されません。';
+
+  @override
+  String get netBirdClearCredentialsConfirm =>
+      'NetBird を停止し、この端末の Setup Key と NetBird ピア ID を削除します。\n\nNetBird パネルのデバイスは削除されません。必要なら手動で削除してください。再度有効にするには新しい Setup Key が必要です。';
+
+  @override
+  String get netBirdCredentialsCleared => 'NetBird の認証情報を削除しました';
+
+  @override
+  String get originalProject => '元のプロジェクト';
+
+  @override
+  String get netBirdForkDesc => 'NetBird クライアントを内蔵した FlClash のフォーク。';
 }

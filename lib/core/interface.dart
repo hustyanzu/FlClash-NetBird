@@ -3,10 +3,24 @@ import 'dart:async';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import 'desktop/model.dart';
 import 'method.dart';
 import 'spill.dart';
+
+@visibleForTesting
+Object? redactedCoreArguments(CoreMethod method, Object? arguments) {
+  if (method != CoreMethod.netbirdSetup || arguments is! Map) {
+    return arguments;
+  }
+  final redacted = Map<String, Object?>.from(arguments);
+  final setupKey = redacted['setup-key'];
+  if (setupKey is String && setupKey.isNotEmpty) {
+    redacted['setup-key'] = '***';
+  }
+  return redacted;
+}
 
 /// A method answers its result or throws: a [CoreMethodException] for what the
 /// Core reports or a Core out of reach, a [TimeoutException] for no answer.
@@ -35,7 +49,7 @@ abstract class CoreHandlerInterface {
     return await handleWatch(
       onStart: () {
         commonPrint.log(
-          'Invoke method ${method.wireName} ${DateTime.now()} $arguments',
+          'Invoke method ${method.wireName} ${DateTime.now()} ${redactedCoreArguments(method, arguments)}',
         );
       },
       function: () => invokeMethod(
@@ -145,6 +159,37 @@ abstract class CoreHandlerInterface {
 
   Future<Map<String, dynamic>> readConfig(String path) {
     return _query(CoreMethod.configRead, _json, arguments: {'path': path});
+  }
+
+  Future<void> setupNetBird({
+    required bool enabled,
+    required String managementUrl,
+    required String deviceName,
+    required String setupKey,
+    required bool inbound,
+  }) {
+    return _command(
+      CoreMethod.netbirdSetup,
+      arguments: {
+        'enabled': enabled,
+        'management-url': managementUrl,
+        'device-name': deviceName,
+        'setup-key': setupKey,
+        'inbound': inbound,
+      },
+    );
+  }
+
+  Future<NetBirdRuntimeStatus> getNetBirdStatus() {
+    return _query(
+      CoreMethod.netbirdStatus,
+      (data) =>
+          NetBirdRuntimeStatus.fromJson(Map<String, Object?>.from(data as Map)),
+    );
+  }
+
+  Future<void> clearNetBird() {
+    return _command(CoreMethod.netbirdClear);
   }
 
   Future<ProfileBase> getProfileBase(String path) {

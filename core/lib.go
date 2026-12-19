@@ -3,12 +3,14 @@
 package core
 
 import (
+	"core/netbird"
 	"core/platform"
 	t "core/tun"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"net"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -26,6 +28,7 @@ type TunCallbacks interface {
 	Protect(fd int) bool
 	ResolveUid(protocol int, source, target string) int
 	ResolvePackage(uid int) string
+	AllowInbound(uid int) bool
 }
 
 var (
@@ -47,8 +50,18 @@ func (th *TunHandler) start(fd int, stack, address, dns, options string) bool {
 
 	th.mu.Lock()
 	th.initHook()
+	protect := th.callbacks.Protect
 	th.mu.Unlock()
-	socketProtection.activate(th.callbacks.Protect)
+	socketProtection.activate(protect)
+	if protect != nil {
+		setNetBirdTunProtect(func(fd int) bool {
+			return protect(fd)
+		})
+	} else {
+		setNetBirdTunProtect(nil)
+	}
+	netbird.SetInboundAuthorizer(th.allowInbound)
+	netbirdRuntime.networkChanged()
 
 	// t.Start runs outside th.mu on purpose: a socket opened anywhere inside
 	// Start reaches the hooks on this very goroutine, and the owner lookup's
@@ -75,11 +88,57 @@ func (th *TunHandler) close() {
 func (th *TunHandler) clear() {
 	th.removeHook()
 	socketProtection.deactivate()
+	setNetBirdTunProtect(nil)
+	netbird.SetInboundAuthorizer(nil)
 	if th.listener != nil {
 		_ = th.listener.Close()
 	}
 	th.callbacks = nil
 	th.listener = nil
+}
+
+func (th *TunHandler) allowInbound(protocol int, local, remote string) bool {
+	th.mu.RLock()
+	callbacks := th.callbacks
+	th.mu.RUnlock()
+	if callbacks == nil || !netbirdRuntime.inboundEnabled() {
+		return false
+	}
+	uid := -1
+	if sdkVersion.Load() < 29 {
+		uid = inboundUidFromProcFs(protocol, local)
+	} else {
+		uid = callbacks.ResolveUid(protocol, local, remote)
+	}
+	return callbacks.AllowInbound(uid)
+}
+
+func inboundUidFromProcFs(protocol int, address string) int {
+	host, portText, err := net.SplitHostPort(address)
+	if err != nil {
+		return -1
+	}
+	port, err := strconv.Atoi(portText)
+	if err != nil {
+		return -1
+	}
+	ip := net.ParseIP(host)
+	if ip == nil {
+		return -1
+	}
+	makeAddr := func(value net.IP) net.Addr {
+		if protocol == syscall.IPPROTO_UDP {
+			return &net.UDPAddr{IP: value, Port: port}
+		}
+		return &net.TCPAddr{IP: value, Port: port}
+	}
+	if uid := platform.QuerySocketUidFromProcFs(makeAddr(ip), nil); uid >= 0 {
+		return uid
+	}
+	if ip.To4() != nil {
+		return platform.QuerySocketUidFromProcFs(makeAddr(net.IPv4zero), nil)
+	}
+	return platform.QuerySocketUidFromProcFs(makeAddr(net.IPv6zero), nil)
 }
 
 func (th *TunHandler) handleResolveProcess(source, target net.Addr) (int, string) {
@@ -258,6 +317,7 @@ func StartTun(callbacks TunCallbacks, fd int, stack, address, dns, options strin
 	} else {
 		handleResetConnections()
 		bumpRouteEpoch()
+		resetNetBirdNetwork()
 	}
 	return true
 }

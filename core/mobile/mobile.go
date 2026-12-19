@@ -18,6 +18,7 @@ type TunHandler interface {
 	Protect(fd int32) (bool, error)
 	ResolveUid(protocol int32, source, target string) (int32, error)
 	ResolvePackage(uid int32) (string, error)
+	AllowInbound(uid int32) (bool, error)
 }
 
 type tunCallbacks struct {
@@ -45,6 +46,11 @@ func (c tunCallbacks) ResolvePackage(uid int) string {
 	return packageName
 }
 
+func (c tunCallbacks) AllowInbound(uid int) bool {
+	allowed, err := c.handler.AllowInbound(int32(uid))
+	return err == nil && allowed
+}
+
 func InvokeMethod(data string, handler ResultHandler) {
 	core.InvokeMethod(data, func(result []byte) {
 		_ = handler.OnResult(result)
@@ -58,6 +64,21 @@ func StartTun(fd int32, handler TunHandler, stack, address, dns, options string)
 func QuickSetup(initParams, setupParams string, handler ResultHandler) {
 	core.QuickSetup(initParams, setupParams, func(message string) {
 		_ = handler.OnResult([]byte(message))
+	})
+}
+
+type SocketProtector interface {
+	Protect(fd int32) (bool, error)
+}
+
+func SetSocketProtector(handler SocketProtector) {
+	if handler == nil {
+		core.SetNetBirdProcessProtect(nil)
+		return
+	}
+	core.SetNetBirdProcessProtect(func(fd int) bool {
+		protected, err := handler.Protect(int32(fd))
+		return err == nil && protected
 	})
 }
 

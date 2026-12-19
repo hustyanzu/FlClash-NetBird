@@ -209,6 +209,7 @@ enum CoreEventType {
   geoUpdate,
   routeChanged,
   dialerLoop,
+  netbird,
 }
 
 enum FindProcessMode { always, strict }
@@ -554,6 +555,7 @@ enum PageLabel {
   proxies,
   profiles,
   tools,
+  netBird,
   logs,
   requests,
   resources,

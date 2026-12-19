@@ -229,8 +229,17 @@ Future<List<String>> vpnRouteAddress(Ref ref) async {
   final bypassPrivateRoute = ref.watch(
     networkSettingProvider.select((state) => state.bypassPrivateRoute),
   );
+  final netBirdRoutes = ref.watch(
+    netBirdControllerProvider.select((state) {
+      final status = state.status;
+      if (status == null || !status.enabled) {
+        return '';
+      }
+      return status.targetPrefixes.join(',');
+    }),
+  );
   final network = await modules;
-  return routes
+  final baseRoutes = await routes
       .copyWith(
         routeAddress: routes.routeAddress.isEmpty
             ? const []
@@ -241,6 +250,10 @@ Future<List<String>> vpnRouteAddress(Ref ref) async {
         }.toList(),
       )
       .vpnRouteAddress(bypassPrivateRoute: bypassPrivateRoute);
+  if (netBirdRoutes.isEmpty) {
+    return baseRoutes;
+  }
+  return <String>{...baseRoutes, ...netBirdRoutes.split(',')}.toList();
 }
 
 @Riverpod(keepAlive: true)

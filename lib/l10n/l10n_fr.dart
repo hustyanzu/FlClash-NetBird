@@ -309,10 +309,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      'Pour recevoir un lien depuis le téléphone, FlClash a besoin de l\'autorisation Appareils à proximité, qui lui donne accès au réseau local. Activez-la dans les paramètres de l\'application.';
+      'Pour recevoir un lien depuis le téléphone, FlClash-NetBird a besoin de l\'autorisation Appareils à proximité, qui lui donne accès au réseau local. Activez-la dans les paramètres de l\'application.';
 
   @override
-  String get sendFromPhonePageTitle => 'Envoyer un lien à FlClash';
+  String get sendFromPhonePageTitle => 'Envoyer un lien à FlClash-NetBird';
 
   @override
   String get sendFromPhonePageHint =>
@@ -331,7 +331,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shareQrcodeTip =>
-      'Scannez avec FlClash sur un autre appareil pour importer ce profil.';
+      'Scannez avec FlClash-NetBird sur un autre appareil pour importer ce profil.';
 
   @override
   String get qrcodeTooLongTip =>
@@ -1197,18 +1197,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      'Avant d\'utiliser FlClash (« le Logiciel »), lisez attentivement cette déclaration et assurez-vous de bien la comprendre. Appuyer sur « Accepter » signifie que vous avez lu et compris ce qui suit. Si vous ne souhaitez pas continuer, appuyez sur « Quitter ».';
+      'Avant d\'utiliser FlClash-NetBird (« le Logiciel »), lisez attentivement cette déclaration et assurez-vous de bien la comprendre. Appuyer sur « Accepter » signifie que vous avez lu et compris ce qui suit. Si vous ne souhaitez pas continuer, appuyez sur « Quitter ».';
 
   @override
   String get disclaimerSoftwareTitle => 'Nature du logiciel';
 
   @override
   String get disclaimerSoftwareContent =>
-      'Le Logiciel est un client proxy réseau open source construit sur le cœur Clash.Meta (mihomo). Il se limite à fournir des outils locaux tels que la gestion de la configuration, le routage par règles et le transfert du trafic.';
+      'Le Logiciel est un client proxy et maillage open source fondé sur le cœur Clash.Meta (mihomo) avec un client NetBird intégré (mode userspace/netstack). Il fournit uniquement des outils locaux : gestion de configuration, routage par règles, transfert de trafic et accès à un réseau NetBird que vous configurez vous-même.';
 
   @override
   String get disclaimerNoServiceStatement =>
-      'Le Logiciel ne fournit lui-même aucun serveur proxy, nœud, abonnement ni service d’accès au réseau, et n’a aucun partenariat, mandat ni lien de garantie avec un quelconque fournisseur de tels services.';
+      'Le Logiciel ne fournit lui-même aucun serveur proxy, nœud, abonnement ou accès réseau, et n’entretient aucun partenariat, mandat ou garantie avec les fournisseurs de tels services. Le service de gestion, le service de relais et le réseau NetBird que vous configurez relèvent de votre choix et de votre responsabilité.';
 
   @override
   String get disclaimerUsageTitle => 'À propos de l\'utilisation';
@@ -1222,14 +1222,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get disclaimerResponsibilityContent =>
-      'Il vous incombe de vous assurer que l’utilisation du Logiciel est licite là où vous vivez, et vous assumez seul la responsabilité juridique de tout ce que vous faites avec lui et de ses conséquences.\n\nLes abonnements, nœuds et configurations que vous importez relèvent de votre choix. La licéité de leur source, la sécurité de leur contenu et la fiabilité de leur service sont une affaire entre vous et leurs fournisseurs.';
+      'Vous devez vous assurer que l’utilisation du Logiciel est légale dans votre pays ou région, et vous assumez seul la responsabilité juridique de tout ce que vous faites avec lui et de ses conséquences.\n\nLes abonnements, nœuds et configurations que vous importez, ainsi que l’URL de gestion NetBird, la Setup Key, les paramètres de contrôle d’accès et de transfert entrant que vous saisissez, relèvent de votre choix et de votre appréciation. La légalité de leur source, la sûreté de leur contenu, la fiabilité de leur service et l’exposition éventuelle de services locaux par les connexions entrantes vous incombent ainsi qu’à leurs fournisseurs.';
 
   @override
   String get disclaimerThirdPartyTitle => 'Contenus tiers';
 
   @override
   String get disclaimerThirdPartyContent =>
-      'Les liens d’abonnement, fichiers de configuration, jeux de règles, scripts, ressources externes et liens externes sont tous fournis par des tiers. Les développeurs ne peuvent ni ne vont vérifier ou garantir leur légalité, leur exactitude, leur sécurité ou leur disponibilité.\n\nTout vol de données, perte financière, bannissement de compte ou autre dommage causé par un contenu tiers se règle entre vous et le tiers concerné ; les développeurs n’en assument aucune responsabilité.';
+      'Les liens d’abonnement, fichiers de configuration, ensembles de règles, scripts, ressources externes, liens externes, services de gestion/signalisation/relais NetBird et pairs d’un réseau NetBird sont fournis par des tiers. Les développeurs ne peuvent pas et ne vérifient ni ne garantissent leur légalité, exactitude, sécurité, disponibilité ou traitement du trafic.\n\nToute fuite de données, perte financière, bannissement de compte ou autre dommage causé par un contenu ou un service réseau tiers doit être réglé entre vous et le tiers ; les développeurs n’en portent aucune responsabilité.';
 
   @override
   String get disclaimerWarrantyTitle => 'Absence de garantie';
@@ -1250,14 +1250,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get disclaimerPrivacyContent =>
-      'Le Logiciel ne collecte ni ne transmet vos URL d’abonnement, détails de nœuds, contenus de configuration, sites visités, historiques de connexion, contenus de trafic ou journaux. Ces données restent sur votre appareil et les développeurs n’y ont pas accès.\n\nLe Logiciel n’accède au réseau que lorsque vous utilisez une fonction qui en a besoin, par exemple pour récupérer l’URL d’abonnement que vous avez fournie lors de la mise à jour d’un profil, ou pour contacter GitHub lors de la recherche de mises à jour.\n\nLe Logiciel n’inclut aucun service d’analyse ni de rapport de plantage, sur aucune plateforme.';
+      'Le Logiciel ne collecte ni ne téléverse vos URL d’abonnement, informations de nœuds, contenu de configuration, sites visités, historiques de connexion, contenu du trafic ou journaux. Ces données restent sur votre appareil et les développeurs n’y ont pas accès. La Setup Key NetBird est stockée dans le stockage sécurisé du système et n’est utilisée que pour se connecter au service de gestion que vous avez configuré lorsque NetBird est activé.\n\nLe Logiciel n’accède au réseau que lorsque vous utilisez une fonction qui en a besoin, par exemple pour récupérer l’URL d’abonnement que vous avez fournie lors de la mise à jour d’un profil, ou pour se connecter aux services de gestion, de signalisation, de relais et aux pairs que vous avez configurés lorsque NetBird est activé. Les informations échangées sur ces connexions sont soumises aux politiques de confidentialité des fournisseurs concernés.\n\nLe Logiciel n’intègre aucun service d’analyse ou de rapport de plantage sur aucune plateforme.';
 
   @override
   String get disclaimerLicenseTitle => 'Licence open source';
 
   @override
   String get disclaimerLicenseContent =>
-      'Le Logiciel est open source sous licence GPL-3.0. Selon cette licence, vous pouvez l\'exécuter, l\'étudier, le modifier et le distribuer ; lorsque vous distribuez le Logiciel ou une version modifiée, vous devez également en fournir le code source sous GPL-3.0 et conserver les mentions de droits d\'auteur d\'origine.\n\nLes composants tiers du Logiciel, y compris le noyau Clash.Meta, suivent leurs propres licences. Les auteurs d\'origine ne sont pas responsables des problèmes liés aux versions modifiées ou distribuées par d\'autres.';
+      'Le Logiciel est open source sous licence GPL-3.0. Cette licence vous permet de l’exécuter, de l’étudier, de le modifier et de le distribuer ; lorsque vous distribuez le Logiciel ou une version modifiée, vous devez fournir son code source sous GPL-3.0 et conserver les mentions de copyright d’origine.\n\nLes composants tiers du Logiciel, notamment le cœur Clash.Meta, le client NetBird, wireguard-go et anet, suivent leurs propres licences open source et politiques de marques. Les auteurs d’origine ne sont pas responsables des problèmes liés aux versions modifiées ou distribuées par d’autres.';
 
   @override
   String get disclaimerChangesTitle => 'Modifications de cette déclaration';
@@ -2192,7 +2192,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      'Service Helper indisponible ; le mode TUN ne peut pas être activé. Réinstallez FlClash pour le rétablir.';
+      'Service Helper indisponible ; le mode TUN ne peut pas être activé. Réinstallez FlClash-NetBird pour le rétablir.';
 
   @override
   String get tunAuthorizationFailed =>
@@ -2203,12 +2203,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows a refusé d’exécuter FlClashCore.exe (erreur $code). Une stratégie de contrôle des applications, telle que Smart App Control ou AppLocker, bloque les programmes non signés ; autorisez FlClash dans cette stratégie ou désactivez-la, puis réessayez.';
+    return 'Windows a refusé d’exécuter FlClashCore.exe (erreur $code). Une stratégie de contrôle des applications, telle que Smart App Control ou AppLocker, bloque les programmes non signés ; autorisez FlClash-NetBird dans cette stratégie ou désactivez-la, puis réessayez.';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      'Windows Smart App Control a bloqué FlClashCore.exe car il n’est pas signé. Ouvrez Sécurité Windows → Contrôle des applications et du navigateur → Paramètres de Smart App Control, choisissez Désactivé, puis relancez FlClash. Smart App Control ne peut pas être réactivé sans réinstaller Windows.';
+      'Windows Smart App Control a bloqué FlClashCore.exe car il n’est pas signé. Ouvrez Sécurité Windows → Contrôle des applications et du navigateur → Paramètres de Smart App Control, choisissez Désactivé, puis relancez FlClash-NetBird. Smart App Control ne peut pas être réactivé sans réinstaller Windows.';
 
   @override
   String get hideFromList => 'Masquer de la liste';
@@ -3057,7 +3057,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'FlClash a rencontré une erreur au démarrage et ne peut pas continuer. Copiez les détails pour signaler le problème. Si cela se reproduit, effacer les données permet généralement de relancer l’app.';
+      'FlClash-NetBird a rencontré une erreur au démarrage et ne peut pas continuer. Copiez les détails pour signaler le problème. Si cela se reproduit, effacer les données permet généralement de relancer l’app.';
 
   @override
   String get errorDetails => 'Détails de l’erreur';
@@ -3687,7 +3687,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      'FlClash pourra lire tout ce qui est envoyé aux hôtes déchiffrés, cookies et mots de passe compris. N’activez cette option que pour les hôtes à réécrire.';
+      'FlClash-NetBird pourra lire tout ce qui est envoyé aux hôtes déchiffrés, cookies et mots de passe compris. N’activez cette option que pour les hôtes à réécrire.';
 
   @override
   String get generateCertificate => 'Générer le certificat';
@@ -3697,7 +3697,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      'Le nouveau certificat remplace l’actuel, que FlClash retire des racines de confiance de cet appareil quand il le peut. Chaque autre appareil qui fait confiance à l’actuel doit installer le nouveau.';
+      'Le nouveau certificat remplace l’actuel, que FlClash-NetBird retire des racines de confiance de cet appareil quand il le peut. Chaque autre appareil qui fait confiance à l’actuel doit installer le nouveau.';
 
   @override
   String get exportCertificate => 'Exporter le certificat';
@@ -3812,7 +3812,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return 'L’ancien certificat, $name, figure toujours parmi les certificats de confiance du système. Autorisez l’accès root à FlClash dans votre gestionnaire root puis régénérez-le, ou supprimez-y le module « FlClash MITM CA » et redémarrez.';
+    return 'L’ancien certificat, $name, figure toujours parmi les certificats de confiance du système. Autorisez l’accès root à FlClash-NetBird dans votre gestionnaire root puis régénérez-le, ou supprimez-y le module « FlClash MITM CA » et redémarrez.';
   }
 
   @override
@@ -3838,14 +3838,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      'Le module root « FlClash MITM CA » a ajouté le certificat au système. Autorisez l’accès root à FlClash dans votre gestionnaire root puis réessayez, ou supprimez-y le module et redémarrez.';
+      'Le module root « FlClash MITM CA » a ajouté le certificat au système. Autorisez l’accès root à FlClash-NetBird dans votre gestionnaire root puis réessayez, ou supprimez-y le module et redémarrez.';
 
   @override
   String get mitmDecryptHost => 'Déchiffrer cet hôte';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return 'Ajouter $host à la liste des noms d’hôte ? FlClash pourra lire ce qui lui est envoyé, cookies et mots de passe compris.';
+    return 'Ajouter $host à la liste des noms d’hôte ? FlClash-NetBird pourra lire ce qui lui est envoyé, cookies et mots de passe compris.';
   }
 
   @override
@@ -3994,7 +3994,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mitmSkipDeviceRule =>
-      'Cette règle a besoin d’informations sur l’appareil ou le réseau que FlClash ne peut pas lire';
+      'Cette règle a besoin d’informations sur l’appareil ou le réseau que FlClash-NetBird ne peut pas lire';
 
   @override
   String get mitmSkipRequirement =>
@@ -4002,7 +4002,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mitmSkipManagedCa =>
-      'FlClash gère le certificat de l’AC ; un module ne peut pas le modifier';
+      'FlClash-NetBird gère le certificat de l’AC ; un module ne peut pas le modifier';
 
   @override
   String get mitmSkipProxies =>
@@ -4010,11 +4010,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mitmSkipAppOnly =>
-      'Fonction propre à l’app d’origine, sans équivalent dans FlClash';
+      'Fonction propre à l’app d’origine, sans équivalent dans FlClash-NetBird';
 
   @override
   String get mitmSkipReflect =>
-      'FlClash ne peut pas renvoyer les paquets à leur expéditeur';
+      'FlClash-NetBird ne peut pas renvoyer les paquets à leur expéditeur';
 
   @override
   String get mitmSkipConditional =>
@@ -4179,7 +4179,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get updateRestartTip =>
-      'FlClash se ferme pour installer la mise à jour et se rouvre une fois terminée.';
+      'FlClash-NetBird se ferme pour installer la mise à jour et se rouvre une fois terminée.';
 
   @override
   String get updateDownloadFailed =>
@@ -4338,4 +4338,64 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get httpConditionTip =>
       'Les conditions d’un même champ en demandent une seule, celles de champs différents toutes.';
+
+  @override
+  String get netBird => 'NetBird';
+
+  @override
+  String get enableNetBird => 'Activer NetBird';
+
+  @override
+  String get netBirdManagementUrl => 'URL de gestion';
+
+  @override
+  String get netBirdDeviceName => 'Nom de l\'appareil';
+
+  @override
+  String get netBirdSetupKey => 'Clé de configuration';
+
+  @override
+  String get netBirdSetupKeyConfigured => 'Configurée';
+
+  @override
+  String get netBirdSetupKeyNotConfigured => 'Non configurée';
+
+  @override
+  String get netBirdSetupKeyRequired => 'La clé de configuration est requise';
+
+  @override
+  String get netBirdConnecting => 'Connexion';
+
+  @override
+  String get netBirdNotRunning => 'Arrêté';
+
+  @override
+  String get netBirdDisabled => 'Désactivé';
+
+  @override
+  String get netBirdInbound => 'Activer les connexions entrantes';
+
+  @override
+  String get netBirdInboundSubtitle => '(Utilise le même contrôle d’accès)';
+
+  @override
+  String get netBirdClearCredentials => 'Supprimer les identifiants';
+
+  @override
+  String get netBirdClearCredentialsSubtitle =>
+      'Supprime la Setup Key et l’identité locale du pair NetBird. L’appareil n’est pas supprimé du panneau NetBird.';
+
+  @override
+  String get netBirdClearCredentialsConfirm =>
+      'NetBird sera arrêté et la Setup Key ainsi que l’identité du pair NetBird seront supprimées de cet appareil.\n\nL’appareil n’est pas supprimé du panneau NetBird ; supprimez-le manuellement si nécessaire. Une nouvelle Setup Key sera nécessaire pour le réactiver.';
+
+  @override
+  String get netBirdCredentialsCleared => 'Identifiants NetBird supprimés';
+
+  @override
+  String get originalProject => 'Projet d’origine';
+
+  @override
+  String get netBirdForkDesc =>
+      'Fork de FlClash avec un client NetBird intégré.';
 }

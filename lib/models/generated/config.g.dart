@@ -38,7 +38,7 @@ _AppSettingProps _$AppSettingPropsFromJson(
       ) ??
       TabAnimation.fade,
   floatingNavigationBar: json['floatingNavigationBar'] as bool? ?? true,
-  autoCheckUpdate: json['autoCheckUpdate'] as bool? ?? true,
+  autoCheckUpdate: json['autoCheckUpdate'] as bool? ?? false,
   updateChannel:
       $enumDecodeNullable(_$UpdateChannelEnumMap, json['updateChannel']) ??
       UpdateChannel.stable,
@@ -263,6 +263,22 @@ Map<String, dynamic> _$AuthenticationPropsToJson(
   'password': instance.password,
 };
 
+_NetBirdProps _$NetBirdPropsFromJson(Map<String, dynamic> json) =>
+    _NetBirdProps(
+      enable: json['enable'] as bool? ?? false,
+      managementUrl: json['managementUrl'] as String? ?? '',
+      deviceName: json['deviceName'] as String? ?? 'FlClash',
+      inbound: json['inbound'] as bool? ?? true,
+    );
+
+Map<String, dynamic> _$NetBirdPropsToJson(_NetBirdProps instance) =>
+    <String, dynamic>{
+      'enable': instance.enable,
+      'managementUrl': instance.managementUrl,
+      'deviceName': instance.deviceName,
+      'inbound': instance.inbound,
+    };
+
 _NetworkProps _$NetworkPropsFromJson(Map<String, dynamic> json) =>
     _NetworkProps(
       systemProxy: json['systemProxy'] as bool? ?? true,
@@ -440,6 +456,9 @@ _Config _$ConfigFromJson(Map<String, dynamic> json) => _Config(
   vpnProps: json['vpnProps'] == null
       ? defaultVpnProps
       : VpnProps.fromJson(json['vpnProps'] as Map<String, dynamic>?),
+  netBirdProps: json['netBirdProps'] == null
+      ? defaultNetBirdProps
+      : NetBirdProps.fromJson(json['netBirdProps'] as Map<String, dynamic>?),
   themeProps: ThemeProps.safeFromJson(
     json['themeProps'] as Map<String, Object?>?,
   ),
@@ -470,6 +489,7 @@ Map<String, dynamic> _$ConfigToJson(_Config instance) => <String, dynamic>{
   'davProps': instance.davProps,
   'networkProps': instance.networkProps,
   'vpnProps': instance.vpnProps,
+  'netBirdProps': instance.netBirdProps,
   'themeProps': instance.themeProps,
   'proxiesStyleProps': instance.proxiesStyleProps,
   'windowGeometry': instance.windowProps,

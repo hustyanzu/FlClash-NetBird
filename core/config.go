@@ -160,6 +160,7 @@ func applyConfig(params *SetupParams) error {
 		cfg = fallback
 	}
 
+	netbirdRuntime.injectIntoConfig(cfg)
 	currentConfig = cfg
 	hub.ApplyConfig(cfg)
 	currentRuleTable.observe()

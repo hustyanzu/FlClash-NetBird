@@ -27,12 +27,13 @@ var (
 
 func handleInit(params *InitParams) error {
 	configMu.Lock()
-	defer configMu.Unlock()
 	sdkVersion.Store(int32(params.Version))
 	constant.SetHomeDir(params.HomeDir)
 	initOwnership(params.HomeDir)
 	clearSpilledResponses()
 	isInit.Store(true)
+	configMu.Unlock()
+	initNetBird()
 	return nil
 }
 
@@ -102,6 +103,7 @@ func handleShutdown() {
 	currentConfig = nil
 	isInit.Store(false)
 	configMu.Unlock()
+	shutdownNetBird()
 
 	handleForceGC()
 }

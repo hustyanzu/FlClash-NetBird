@@ -693,13 +693,13 @@ abstract class AppLocalizations {
   /// No description provided for @sendFromPhonePermissionDenied.
   ///
   /// In en, this message translates to:
-  /// **'Receiving a link from your phone needs the Nearby devices permission, which lets FlClash reach the local network. Turn it on in the app\'s settings.'**
+  /// **'Receiving a link from your phone needs the Nearby devices permission, which lets FlClash-NetBird reach the local network. Turn it on in the app\'s settings.'**
   String get sendFromPhonePermissionDenied;
 
   /// No description provided for @sendFromPhonePageTitle.
   ///
   /// In en, this message translates to:
-  /// **'Send a link to FlClash'**
+  /// **'Send a link to FlClash-NetBird'**
   String get sendFromPhonePageTitle;
 
   /// No description provided for @sendFromPhonePageHint.
@@ -729,7 +729,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareQrcodeTip.
   ///
   /// In en, this message translates to:
-  /// **'Scan with FlClash on another device to import this profile.'**
+  /// **'Scan with FlClash-NetBird on another device to import this profile.'**
   String get shareQrcodeTip;
 
   /// No description provided for @qrcodeTooLongTip.
@@ -2331,7 +2331,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerDesc.
   ///
   /// In en, this message translates to:
-  /// **'Before using FlClash (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".'**
+  /// **'Before using FlClash-NetBird (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".'**
   String get disclaimerDesc;
 
   /// No description provided for @disclaimerSoftwareTitle.
@@ -2343,13 +2343,13 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerSoftwareContent.
   ///
   /// In en, this message translates to:
-  /// **'The Software is an open-source network proxy client built on the Clash.Meta (mihomo) core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.'**
+  /// **'The Software is an open-source network proxy and mesh client built on the Clash.Meta (mihomo) core with an integrated NetBird client (userspace/netstack mode). It only provides local tooling such as configuration management, rule-based routing, traffic forwarding, and access to a NetBird network that you configure yourself.'**
   String get disclaimerSoftwareContent;
 
   /// No description provided for @disclaimerNoServiceStatement.
   ///
   /// In en, this message translates to:
-  /// **'The Software itself does not provide any proxy server, node, subscription, or network access service, and has no partnership, agency, or guarantee relationship with any provider of such services.'**
+  /// **'The Software itself does not provide any proxy server, node, subscription, or network access service, and has no partnership, agency, or guarantee relationship with any provider of such services. The NetBird management service, relay service, and network you configure are your own choice and responsibility.'**
   String get disclaimerNoServiceStatement;
 
   /// No description provided for @disclaimerUsageTitle.
@@ -2373,7 +2373,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerResponsibilityContent.
   ///
   /// In en, this message translates to:
-  /// **'You are responsible for making sure that using the Software is lawful where you live, and you alone bear the legal responsibility for everything you do with it and its consequences.\n\nThe subscriptions, nodes, and configurations you import are your own choice. Whether their source is lawful, their content is safe, and their service is reliable is a matter between you and their providers.'**
+  /// **'You are responsible for making sure that using the Software is lawful where you live, and you alone bear the legal responsibility for everything you do with it and its consequences.\n\nThe subscriptions, nodes, and configurations you import, as well as the NetBird management URL, Setup Key, access-control settings, and inbound forwarding settings you enter, are your own choice and judgment. Whether their source is lawful, their content is safe, their service is reliable, and whether inbound access exposes local services are matters for you and their providers.'**
   String get disclaimerResponsibilityContent;
 
   /// No description provided for @disclaimerThirdPartyTitle.
@@ -2385,7 +2385,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerThirdPartyContent.
   ///
   /// In en, this message translates to:
-  /// **'Subscription links, configuration files, rule sets, scripts, external resources, and external links are all provided by third parties. The developers cannot and do not review or guarantee their legality, accuracy, security, or availability.\n\nAny data leak, financial loss, account ban, or other loss caused by third-party content is to be settled between you and the third party; the developers bear no responsibility for it.'**
+  /// **'Subscription links, configuration files, rule sets, scripts, external resources, external links, NetBird management/signal/relay services, and peers in a NetBird network are all provided by third parties. The developers cannot and do not review or guarantee their legality, accuracy, security, availability, or traffic handling.\n\nAny data leak, financial loss, account ban, or other loss caused by third-party content or third-party network services is to be settled between you and the third party; the developers bear no responsibility for it.'**
   String get disclaimerThirdPartyContent;
 
   /// No description provided for @disclaimerWarrantyTitle.
@@ -2421,7 +2421,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerPrivacyContent.
   ///
   /// In en, this message translates to:
-  /// **'The Software does not collect or upload your subscription URLs, node details, configuration content, visited websites, connection records, traffic content, or logs. This data stays on your device and the developers have no access to it.\n\nThe Software only reaches the network when you use a feature that needs it, such as fetching the subscription URL you provided when updating a profile, or contacting GitHub when checking for updates.\n\nThe Software includes no analytics or crash reporting service on any platform.'**
+  /// **'The Software does not collect or upload your subscription URLs, node details, configuration content, visited websites, connection records, traffic content, or logs. This data stays on your device and the developers have no access to it. The NetBird Setup Key is stored in the system secure storage and is used only to connect to the management service you configured when NetBird is enabled.\n\nThe Software only reaches the network when you use a feature that needs it, such as fetching the subscription URL you provided when updating a profile, or connecting to the management, signal, relay, and peer services you configured when NetBird is enabled. Information exchanged over those connections is subject to the privacy policies of the respective service providers.\n\nThe Software includes no analytics or crash reporting service on any platform.'**
   String get disclaimerPrivacyContent;
 
   /// No description provided for @disclaimerLicenseTitle.
@@ -2433,7 +2433,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerLicenseContent.
   ///
   /// In en, this message translates to:
-  /// **'The Software is open source under the GPL-3.0 license. Under that license you may run, study, modify, and distribute it; when you distribute the Software or a modified version, you must provide its source code under GPL-3.0 as well and keep the original copyright notices.\n\nThird-party components in the Software, including the Clash.Meta core, follow their own licenses. The original authors are not responsible for any problem arising from versions modified or distributed by others.'**
+  /// **'The Software is open source under the GPL-3.0 license. Under that license you may run, study, modify, and distribute it; when you distribute the Software or a modified version, you must provide its source code under GPL-3.0 as well and keep the original copyright notices.\n\nThird-party components in the Software, including the Clash.Meta core, NetBird client, wireguard-go, and anet, follow their own open-source licenses and trademark policies. The original authors are not responsible for any problem arising from versions modified or distributed by others.'**
   String get disclaimerLicenseContent;
 
   /// No description provided for @disclaimerChangesTitle.
@@ -3999,7 +3999,7 @@ abstract class AppLocalizations {
   /// No description provided for @helperCorruptTip.
   ///
   /// In en, this message translates to:
-  /// **'Helper service unavailable; TUN mode cannot be enabled. Reinstall FlClash to restore it.'**
+  /// **'Helper service unavailable; TUN mode cannot be enabled. Reinstall FlClash-NetBird to restore it.'**
   String get helperCorruptTip;
 
   /// No description provided for @tunAuthorizationFailed.
@@ -4017,13 +4017,13 @@ abstract class AppLocalizations {
   /// No description provided for @coreBlockedByPolicyTip.
   ///
   /// In en, this message translates to:
-  /// **'Windows refused to run FlClashCore.exe (error {code}). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow FlClash in that policy or turn it off, then try again.'**
+  /// **'Windows refused to run FlClashCore.exe (error {code}). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow FlClash-NetBird in that policy or turn it off, then try again.'**
   String coreBlockedByPolicyTip(Object code);
 
   /// No description provided for @coreBlockedBySmartAppControlTip.
   ///
   /// In en, this message translates to:
-  /// **'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start FlClash again. Smart App Control cannot be turned back on without reinstalling Windows.'**
+  /// **'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start FlClash-NetBird again. Smart App Control cannot be turned back on without reinstalling Windows.'**
   String get coreBlockedBySmartAppControlTip;
 
   /// No description provided for @hideFromList.
@@ -5457,7 +5457,7 @@ abstract class AppLocalizations {
   /// No description provided for @initFailedTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.'**
+  /// **'FlClash-NetBird ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.'**
   String get initFailedTip;
 
   /// No description provided for @errorDetails.
@@ -6483,7 +6483,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmEnableTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.'**
+  /// **'FlClash-NetBird will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.'**
   String get mitmEnableTip;
 
   /// No description provided for @generateCertificate.
@@ -6501,7 +6501,7 @@ abstract class AppLocalizations {
   /// No description provided for @regenerateCertificateTip.
   ///
   /// In en, this message translates to:
-  /// **'The new certificate replaces the current one, which FlClash takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.'**
+  /// **'The new certificate replaces the current one, which FlClash-NetBird takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.'**
   String get regenerateCertificateTip;
 
   /// No description provided for @exportCertificate.
@@ -6675,7 +6675,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmOldSystemCertificateLeftTip.
   ///
   /// In en, this message translates to:
-  /// **'The old certificate, {name}, is still among the system\'s trusted CAs. Allow FlClash root access in your root manager and regenerate, or remove the FlClash MITM CA module there and restart.'**
+  /// **'The old certificate, {name}, is still among the system\'s trusted CAs. Allow FlClash-NetBird root access in your root manager and regenerate, or remove the FlClash MITM CA module there and restart.'**
   String mitmOldSystemCertificateLeftTip(Object name);
 
   /// No description provided for @removeCertificate.
@@ -6717,7 +6717,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmRemoveSystemCertificateTip.
   ///
   /// In en, this message translates to:
-  /// **'The FlClash MITM CA root module added the certificate to the system. Allow FlClash root access in your root manager and try again, or remove the module there and restart.'**
+  /// **'The FlClash MITM CA root module added the certificate to the system. Allow FlClash-NetBird root access in your root manager and try again, or remove the module there and restart.'**
   String get mitmRemoveSystemCertificateTip;
 
   /// No description provided for @mitmDecryptHost.
@@ -6729,7 +6729,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmDecryptHostTip.
   ///
   /// In en, this message translates to:
-  /// **'Add {host} to the hostname list? FlClash can then read what is sent to it, cookies and passwords included.'**
+  /// **'Add {host} to the hostname list? FlClash-NetBird can then read what is sent to it, cookies and passwords included.'**
   String mitmDecryptHostTip(Object host);
 
   /// No description provided for @mitmClientRefusedCertificate.
@@ -6879,7 +6879,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmClientSourceRisk.
   ///
   /// In en, this message translates to:
-  /// **'It decrypts only for these clients: {addresses}. With TUN on, this device\'s apps reach FlClash from the TUN\'s address, so they may be left out.'**
+  /// **'It decrypts only for these clients: {addresses}. With TUN on, this device\'s apps reach FlClash-NetBird from the TUN\'s address, so they may be left out.'**
   String mitmClientSourceRisk(Object addresses);
 
   /// No description provided for @mitmClientSourceTunTip.
@@ -6963,7 +6963,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipDeviceRule.
   ///
   /// In en, this message translates to:
-  /// **'This rule needs device or network details FlClash cannot read'**
+  /// **'This rule needs device or network details FlClash-NetBird cannot read'**
   String get mitmSkipDeviceRule;
 
   /// No description provided for @mitmSkipRequirement.
@@ -6975,7 +6975,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipManagedCa.
   ///
   /// In en, this message translates to:
-  /// **'FlClash manages the CA certificate; a module cannot change it'**
+  /// **'FlClash-NetBird manages the CA certificate; a module cannot change it'**
   String get mitmSkipManagedCa;
 
   /// No description provided for @mitmSkipProxies.
@@ -6987,13 +6987,13 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipAppOnly.
   ///
   /// In en, this message translates to:
-  /// **'A feature of the app this was written for that FlClash does not have'**
+  /// **'A feature of the app this was written for that FlClash-NetBird does not have'**
   String get mitmSkipAppOnly;
 
   /// No description provided for @mitmSkipReflect.
   ///
   /// In en, this message translates to:
-  /// **'FlClash cannot send packets back to their sender'**
+  /// **'FlClash-NetBird cannot send packets back to their sender'**
   String get mitmSkipReflect;
 
   /// No description provided for @mitmSkipConditional.
@@ -7263,7 +7263,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateRestartTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash closes to install the update and opens again when it is done.'**
+  /// **'FlClash-NetBird closes to install the update and opens again when it is done.'**
   String get updateRestartTip;
 
   /// No description provided for @updateDownloadFailed.
@@ -7529,6 +7529,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Conditions on one field match any of them, on different fields all.'**
   String get httpConditionTip;
+
+  /// No description provided for @netBird.
+  ///
+  /// In en, this message translates to:
+  /// **'NetBird'**
+  String get netBird;
+
+  /// No description provided for @enableNetBird.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable NetBird'**
+  String get enableNetBird;
+
+  /// No description provided for @netBirdManagementUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Management URL'**
+  String get netBirdManagementUrl;
+
+  /// No description provided for @netBirdDeviceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Device name'**
+  String get netBirdDeviceName;
+
+  /// No description provided for @netBirdSetupKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup key'**
+  String get netBirdSetupKey;
+
+  /// No description provided for @netBirdSetupKeyConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Configured'**
+  String get netBirdSetupKeyConfigured;
+
+  /// No description provided for @netBirdSetupKeyNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Not configured'**
+  String get netBirdSetupKeyNotConfigured;
+
+  /// No description provided for @netBirdSetupKeyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup key is required'**
+  String get netBirdSetupKeyRequired;
+
+  /// No description provided for @netBirdConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get netBirdConnecting;
+
+  /// No description provided for @netBirdNotRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Not running'**
+  String get netBirdNotRunning;
+
+  /// No description provided for @netBirdDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get netBirdDisabled;
+
+  /// No description provided for @netBirdInbound.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable inbound'**
+  String get netBirdInbound;
+
+  /// No description provided for @netBirdInboundSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'(Uses the same access control)'**
+  String get netBirdInboundSubtitle;
+
+  /// No description provided for @netBirdClearCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear credentials'**
+  String get netBirdClearCredentials;
+
+  /// No description provided for @netBirdClearCredentialsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the Setup Key and local NetBird peer identity. This does not delete the device from the NetBird panel.'**
+  String get netBirdClearCredentialsSubtitle;
+
+  /// No description provided for @netBirdClearCredentialsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This stops NetBird and removes the Setup Key and NetBird peer identity from this device.\n\nIt does not remove the device from the NetBird panel; delete it there if needed. Enabling NetBird again will require a new Setup Key.'**
+  String get netBirdClearCredentialsConfirm;
+
+  /// No description provided for @netBirdCredentialsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'NetBird credentials cleared'**
+  String get netBirdCredentialsCleared;
+
+  /// No description provided for @originalProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Original project'**
+  String get originalProject;
+
+  /// No description provided for @netBirdForkDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'FlClash fork with an embedded NetBird client.'**
+  String get netBirdForkDesc;
 }
 
 class _AppLocalizationsDelegate

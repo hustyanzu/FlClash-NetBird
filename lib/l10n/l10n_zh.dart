@@ -301,10 +301,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      '从手机接收链接需要「附近的设备」权限，FlClash 才能访问局域网。请在应用设置中开启。';
+      '从手机接收链接需要「附近的设备」权限，FlClash-NetBird 才能访问局域网。请在应用设置中开启。';
 
   @override
-  String get sendFromPhonePageTitle => '把链接发送到 FlClash';
+  String get sendFromPhonePageTitle => '把链接发送到 FlClash-NetBird';
 
   @override
   String get sendFromPhonePageHint => '订阅链接或代理分享链接';
@@ -319,7 +319,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sendFromPhoneConfirmTitle => '导入手机发来的链接？';
 
   @override
-  String get shareQrcodeTip => '在另一台设备上用 FlClash 扫码即可导入此配置。';
+  String get shareQrcodeTip => '在另一台设备上用 FlClash-NetBird 扫码即可导入此配置。';
 
   @override
   String get qrcodeTooLongTip => '链接过长，无法生成二维码，请改用“复制链接”。';
@@ -1144,18 +1144,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      '在使用 FlClash（以下简称“本软件”）前，请仔细阅读并充分理解本声明。点击“同意”表示你已阅读并理解以下内容；如不想继续，可点击“退出”。';
+      '在使用 FlClash-NetBird（以下简称“本软件”）前，请仔细阅读并充分理解本声明。点击“同意”表示你已阅读并理解以下内容；如不想继续，可点击“退出”。';
 
   @override
   String get disclaimerSoftwareTitle => '软件性质';
 
   @override
   String get disclaimerSoftwareContent =>
-      '本软件是基于 Clash.Meta（mihomo）内核的开源网络代理客户端，仅提供配置管理、规则分流与流量转发等本地工具功能。';
+      '本软件是基于 Clash.Meta（mihomo）内核并集成 NetBird 客户端（userspace/netstack 模式）的开源网络代理与组网客户端，仅提供配置管理、规则分流、流量转发及用户自行配置的 NetBird 网络接入等本地工具功能。';
 
   @override
   String get disclaimerNoServiceStatement =>
-      '本软件自身不提供任何代理服务器、节点、订阅、机场或网络接入服务，也不与任何此类服务的提供者存在合作、代理或担保关系。';
+      '本软件自身不提供任何代理服务器、节点、订阅、机场或网络接入服务，也不与任何此类服务的提供者存在合作、代理或担保关系。你配置的 NetBird 管理服务、中继服务及网络由你自行选择并承担责任。';
 
   @override
   String get disclaimerUsageTitle => '使用说明';
@@ -1169,14 +1169,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get disclaimerResponsibilityContent =>
-      '你应自行确认使用本软件在你所在国家或地区是合法的，并对使用本软件的全部行为及其后果独立承担法律责任。\n\n你导入的订阅、节点与配置由你自行选择和判断，其来源是否合法、内容是否安全、服务是否稳定，均由你与相关提供者自行负责。';
+      '你应自行确认使用本软件在你所在国家或地区是合法的，并对使用本软件的全部行为及其后果独立承担法律责任。\n\n你导入的订阅、节点与配置，以及你填写的 NetBird 管理 URL、Setup Key、访问控制和入站转发设置均由你自行选择和判断，其来源是否合法、内容是否安全、服务是否稳定、入站是否暴露本机服务，均由你与相关提供者自行负责。';
 
   @override
   String get disclaimerThirdPartyTitle => '第三方内容';
 
   @override
   String get disclaimerThirdPartyContent =>
-      '订阅链接、配置文件、规则集、脚本、外部资源及外部链接均由第三方提供，开发者无法也不会对其合法性、准确性、安全性和可用性进行审查或担保。\n\n因使用第三方内容导致的数据泄露、财产损失、账号封禁或其他任何损失，由你与第三方自行解决，开发者不承担任何责任。';
+      '订阅链接、配置文件、规则集、脚本、外部资源、外部链接以及 NetBird 管理、信令、中继服务和网络中的对端均由第三方提供，开发者无法也不会对其合法性、准确性、安全性、可用性及流量处理方式进行审查或担保。\n\n因使用第三方内容或第三方网络服务导致的数据泄露、财产损失、账号封禁或其他任何损失，由你与第三方自行解决，开发者不承担任何责任。';
 
   @override
   String get disclaimerWarrantyTitle => '无担保声明';
@@ -1197,14 +1197,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get disclaimerPrivacyContent =>
-      '本软件不会收集或上传你的订阅地址、节点信息、配置内容、访问的网站、连接记录、流量内容和日志，这些数据仅保存在你的设备本地，开发者无法获取。\n\n本软件只会在你使用相应功能时访问外部网络，例如更新订阅时访问你提供的订阅地址、检查更新时访问 GitHub。\n\n本软件在所有平台上均未集成任何数据统计或崩溃上报服务。';
+      '本软件不会收集或上传你的订阅地址、节点信息、配置内容、访问的网站、连接记录、流量内容和日志，这些数据仅保存在你的设备本地，开发者无法获取。NetBird 的 Setup Key 保存在系统安全存储中，仅在启用 NetBird 时用于连接你自行配置的管理服务。\n\n本软件只会在你使用相应功能时访问外部网络，例如更新订阅时访问你提供的订阅地址，或启用 NetBird 时连接你配置的管理、信令、中继及对端服务。这些连接中的信息交换受相应服务提供者的隐私政策约束。\n\n本软件在所有平台上均未集成任何数据统计或崩溃上报服务。';
 
   @override
   String get disclaimerLicenseTitle => '开源协议';
 
   @override
   String get disclaimerLicenseContent =>
-      '本软件以 GPL-3.0 协议开源，你可以依该协议运行、研究、修改和分发本软件；分发本软件或其修改版本时，须同样以 GPL-3.0 协议提供源代码并保留原有的版权声明。\n\n本软件包含的第三方组件（包括 Clash.Meta 内核）分别遵循其各自的开源协议。基于本软件修改或分发的版本所产生的任何问题，与原作者无关。';
+      '本软件以 GPL-3.0 协议开源，你可以依该协议运行、研究、修改和分发本软件；分发本软件或其修改版本时，须同样以 GPL-3.0 协议提供源代码并保留原有的版权声明。\n\n本软件包含的第三方组件（包括 Clash.Meta 内核、NetBird 客户端、wireguard-go、anet 等）分别遵循其各自的开源协议及商标政策。基于本软件修改或分发的版本所产生的任何问题，与原作者无关。';
 
   @override
   String get disclaimerChangesTitle => '声明变更';
@@ -2055,7 +2055,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get inputProxyGroupName => '输入策略组名称';
 
   @override
-  String get helperCorruptTip => 'Helper 服务不可用，无法启用 TUN 模式，请重新安装 FlClash。';
+  String get helperCorruptTip =>
+      'Helper 服务不可用，无法启用 TUN 模式，请重新安装 FlClash-NetBird。';
 
   @override
   String get tunAuthorizationFailed => '虚拟网卡授权失败，已关闭。';
@@ -2065,12 +2066,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows 拒绝运行 FlClashCore.exe（错误 $code）。智能应用控制、AppLocker 等应用控制策略会拦截未签名程序，请在该策略中放行 FlClash 或关闭策略后重试。';
+    return 'Windows 拒绝运行 FlClashCore.exe（错误 $code）。智能应用控制、AppLocker 等应用控制策略会拦截未签名程序，请在该策略中放行 FlClash-NetBird 或关闭策略后重试。';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      'Windows 智能应用控制拦截了未签名的 FlClashCore.exe。请打开 Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置，选择「关闭」后重新启动 FlClash。智能应用控制关闭后无法再开启，除非重装 Windows。';
+      'Windows 智能应用控制拦截了未签名的 FlClashCore.exe。请打开 Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置，选择「关闭」后重新启动 FlClash-NetBird。智能应用控制关闭后无法再开启，除非重装 Windows。';
 
   @override
   String get hideFromList => '从列表中隐藏';
@@ -2868,7 +2869,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'FlClash 启动时出错，无法继续运行。可以复制错误详情用于反馈；如果问题反复出现，清除数据后通常可以重新启动。';
+      'FlClash-NetBird 启动时出错，无法继续运行。可以复制错误详情用于反馈；如果问题反复出现，清除数据后通常可以重新启动。';
 
   @override
   String get errorDetails => '错误详情';
@@ -3431,7 +3432,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      '开启后，FlClash 能读取发往被解密主机的全部内容，包括 Cookie 和密码。请只为需要改写的主机开启。';
+      '开启后，FlClash-NetBird 能读取发往被解密主机的全部内容，包括 Cookie 和密码。请只为需要改写的主机开启。';
 
   @override
   String get generateCertificate => '生成证书';
@@ -3441,7 +3442,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      '新证书会替换当前证书，FlClash 会尽量把当前证书从本机信任的根证书中移除。信任当前证书的其他设备都需要安装新证书。';
+      '新证书会替换当前证书，FlClash-NetBird 会尽量把当前证书从本机信任的根证书中移除。信任当前证书的其他设备都需要安装新证书。';
 
   @override
   String get exportCertificate => '导出证书';
@@ -3548,7 +3549,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return '旧证书 $name 仍在系统信任的证书中。请在 root 管理器中允许 FlClash 使用 root 后重新生成，或在其中移除“FlClash MITM CA”模块并重启。';
+    return '旧证书 $name 仍在系统信任的证书中。请在 root 管理器中允许 FlClash-NetBird 使用 root 后重新生成，或在其中移除“FlClash MITM CA”模块并重启。';
   }
 
   @override
@@ -3573,14 +3574,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      '证书由 root 模块“FlClash MITM CA”加入系统。请在 root 管理器中允许 FlClash 使用 root 后再试，或在其中移除该模块并重启手机。';
+      '证书由 root 模块“FlClash MITM CA”加入系统。请在 root 管理器中允许 FlClash-NetBird 使用 root 后再试，或在其中移除该模块并重启手机。';
 
   @override
   String get mitmDecryptHost => '解密此主机';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return '要把 $host 加入主机名列表吗？之后 FlClash 能读取发往它的内容，包括 Cookie 和密码。';
+    return '要把 $host 加入主机名列表吗？之后 FlClash-NetBird 能读取发往它的内容，包括 Cookie 和密码。';
   }
 
   @override
@@ -3669,7 +3670,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String mitmClientSourceRisk(Object addresses) {
-    return '它只为这些客户端解密：$addresses。开启 TUN 时，本机应用经 TUN 地址连入 FlClash，可能因此不再解密。';
+    return '它只为这些客户端解密：$addresses。开启 TUN 时，本机应用经 TUN 地址连入 FlClash-NetBird，可能因此不再解密。';
   }
 
   @override
@@ -3723,22 +3724,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mitmSkipFinalRule => '模块的规则排在最前面，兜底规则会盖住后面的所有规则';
 
   @override
-  String get mitmSkipDeviceRule => '这类规则依赖 FlClash 读不到的设备或网络信息';
+  String get mitmSkipDeviceRule => '这类规则依赖 FlClash-NetBird 读不到的设备或网络信息';
 
   @override
   String get mitmSkipRequirement => '这一行的使用条件在本设备上不满足';
 
   @override
-  String get mitmSkipManagedCa => 'CA 证书由 FlClash 管理，模块不能更改';
+  String get mitmSkipManagedCa => 'CA 证书由 FlClash-NetBird 管理，模块不能更改';
 
   @override
   String get mitmSkipProxies => '模块不能修改节点和策略组';
 
   @override
-  String get mitmSkipAppOnly => '这是原 App 独有的功能，FlClash 没有对应项';
+  String get mitmSkipAppOnly => '这是原 App 独有的功能，FlClash-NetBird 没有对应项';
 
   @override
-  String get mitmSkipReflect => 'FlClash 不能把数据包原路弹回';
+  String get mitmSkipReflect => 'FlClash-NetBird 不能把数据包原路弹回';
 
   @override
   String get mitmSkipConditional => '不支持条件重写';
@@ -3887,7 +3888,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateNotVerified => '下载的更新未通过校验。';
 
   @override
-  String get updateRestartTip => 'FlClash 将关闭以安装更新，完成后自动重新打开。';
+  String get updateRestartTip => 'FlClash-NetBird 将关闭以安装更新，完成后自动重新打开。';
 
   @override
   String get updateDownloadFailed => '无法下载更新。';
@@ -4036,4 +4037,63 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get httpConditionTip => '同一字段的条件满足其一即可，不同字段的都要满足。';
+
+  @override
+  String get netBird => 'NetBird';
+
+  @override
+  String get enableNetBird => '启用 NetBird';
+
+  @override
+  String get netBirdManagementUrl => '管理 URL';
+
+  @override
+  String get netBirdDeviceName => '设备名称';
+
+  @override
+  String get netBirdSetupKey => 'Setup Key';
+
+  @override
+  String get netBirdSetupKeyConfigured => '已配置';
+
+  @override
+  String get netBirdSetupKeyNotConfigured => '未配置';
+
+  @override
+  String get netBirdSetupKeyRequired => '需要填写 Setup Key';
+
+  @override
+  String get netBirdConnecting => '连接中';
+
+  @override
+  String get netBirdNotRunning => '未运行';
+
+  @override
+  String get netBirdDisabled => '未启用';
+
+  @override
+  String get netBirdInbound => '开启入站';
+
+  @override
+  String get netBirdInboundSubtitle => '（走相同的访问控制）';
+
+  @override
+  String get netBirdClearCredentials => '清除凭据';
+
+  @override
+  String get netBirdClearCredentialsSubtitle =>
+      '删除本机保存的 Setup Key 和 NetBird peer 身份，不会从 NetBird 面板删除设备。';
+
+  @override
+  String get netBirdClearCredentialsConfirm =>
+      '将停止 NetBird，并删除本机的 Setup Key 和 NetBird peer 身份。\n\n这不会删除 NetBird 面板中的设备，需要时请手动删除。下次启用需要重新填写 Setup Key。';
+
+  @override
+  String get netBirdCredentialsCleared => 'NetBird 凭据已清除';
+
+  @override
+  String get originalProject => '原项目';
+
+  @override
+  String get netBirdForkDesc => '内嵌 NetBird 客户端的 FlClash 分支。';
 }

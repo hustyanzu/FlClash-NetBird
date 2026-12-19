@@ -12,6 +12,7 @@ class _RecordingListener with CoreEventListener {
   final List<Map<String, RequestTraffic>> requestTraffic = [];
   final List<Set<String>> requestsClosed = [];
   final List<TrackerInfo> requests = [];
+  final List<NetBirdRuntimeStatus> netBird = [];
 
   @override
   void onLoaded(String providerName) {
@@ -37,6 +38,11 @@ class _RecordingListener with CoreEventListener {
   @override
   void onRequestsClosed(Set<String> ids) {
     requestsClosed.add(ids);
+  }
+
+  @override
+  void onNetBird(NetBirdRuntimeStatus status) {
+    netBird.add(status);
   }
 }
 
@@ -159,5 +165,34 @@ void main() {
       everyElement(DateTime.utc(2026, 11, 21, 8)),
     );
     expect(listener.requestsClosed, isEmpty);
+  });
+
+  test('a NetBird status event reaches the listeners', () async {
+    final listener = _RecordingListener();
+    coreEventManager.addListener(listener);
+    addTearDown(() => coreEventManager.removeListener(listener));
+
+    coreEventsFromData({
+      'type': 'netbird',
+      'data': {
+        'enabled': true,
+        'configured': true,
+        'running': true,
+        'connected': true,
+        'netbird-ip': '100.64.0.2',
+        'peers': [
+          {
+            'public-key': 'pk',
+            'fqdn': 'peer.netbird.cloud',
+            'ips': ['100.64.0.3'],
+            'connected': true,
+          },
+        ],
+      },
+    }).forEach(coreEventManager.sendEvent);
+    await pumpEventQueue();
+
+    expect(listener.netBird.single.netBirdIp, '100.64.0.2');
+    expect(listener.netBird.single.connectedPeers, 1);
   });
 }

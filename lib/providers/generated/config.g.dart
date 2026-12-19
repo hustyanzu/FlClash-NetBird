@@ -216,6 +216,58 @@ abstract class _$NetworkSetting extends $Notifier<NetworkProps> {
   }
 }
 
+@ProviderFor(NetBirdSetting)
+final netBirdSettingProvider = NetBirdSettingProvider._();
+
+final class NetBirdSettingProvider
+    extends $NotifierProvider<NetBirdSetting, NetBirdProps> {
+  NetBirdSettingProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'netBirdSettingProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$netBirdSettingHash();
+
+  @$internal
+  @override
+  NetBirdSetting create() => NetBirdSetting();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NetBirdProps value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NetBirdProps>(value),
+    );
+  }
+}
+
+String _$netBirdSettingHash() => r'37897d7d74109ed0d5149212a41dc1508bd01e3e';
+
+abstract class _$NetBirdSetting extends $Notifier<NetBirdProps> {
+  NetBirdProps build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<NetBirdProps, NetBirdProps>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<NetBirdProps, NetBirdProps>,
+              NetBirdProps,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
 @ProviderFor(ThemeSetting)
 final themeSettingProvider = ThemeSettingProvider._();
 
@@ -619,4 +671,4 @@ final class _ConfigProvider extends $FunctionalProvider<Config, Config, Config>
   }
 }
 
-String _$_configHash() => r'a9e717216fc1ca6b3526907bd578c4982bb6961a';
+String _$_configHash() => r'0ad439b403aa5fd6bfbb426e0f92cec15f117d18';
